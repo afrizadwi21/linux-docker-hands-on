@@ -4,9 +4,9 @@ set -u
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "=================================================================="
-echo "   LINUX + DOCKER BOOTCAMP PROGRESS SUMMARY (MODULES 01 - 10)"
+echo "   LINUX + DOCKER BOOTCAMP PROGRESS SUMMARY (MODULES 01 - 12)"
 echo "=================================================================="
-printf "%-38s | %-12s | %s\n" "Module" "Status" "Score"
+printf "%-46s | %-12s | %s\n" "Module" "Status" "Score"
 echo "------------------------------------------------------------------"
 
 TOTAL_MODULES=0
@@ -18,7 +18,7 @@ for dir in "$SCRIPT_DIR"/[0-9][0-9]-*/; do
   name="$(basename "$dir")"
 
   if [[ ! -d "$dir/answers" ]]; then
-    printf "%-38s | %-12s | %s\n" "$name" "NOT STARTED" "0 / -"
+    printf "%-46s | %-12s | %s\n" "$name" "NOT STARTED" "0 / -"
     continue
   fi
 
@@ -26,12 +26,12 @@ for dir in "$SCRIPT_DIR"/[0-9][0-9]-*/; do
   SCORE="$(grep -oE '[0-9]+ / [0-9]+ PASS' <<< "$OUTPUT" | tail -n 1 || echo '? / ?')"
 
   if grep -qE '0 / [0-9]+ PASS' <<< "$SCORE"; then
-    printf "%-38s | %-12s | %s\n" "$name" "INCOMPLETE" "$SCORE"
+    printf "%-46s | %-12s | %s\n" "$name" "INCOMPLETE" "$SCORE"
   elif grep -qE '([0-9]+) / \1 PASS' <<< "$SCORE"; then
-    printf "%-38s | %-12s | %s\n" "$name" "PASSED" "$SCORE"
+    printf "%-46s | %-12s | %s\n" "$name" "PASSED" "$SCORE"
     PASSED_MODULES=$((PASSED_MODULES + 1))
   else
-    printf "%-38s | %-12s | %s\n" "$name" "IN PROGRESS" "$SCORE"
+    printf "%-46s | %-12s | %s\n" "$name" "IN PROGRESS" "$SCORE"
   fi
 done
 

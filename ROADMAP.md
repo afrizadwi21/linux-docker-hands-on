@@ -5,7 +5,7 @@ Every module is interconnected, featuring **10–12 missions per module**, **at 
 
 ---
 
-## Full Curriculum Map (10 Modules — 102 Missions / 210+ Tasks)
+## Full Curriculum Map (12 Modules — Beginner → On-Call SRE)
 
 ### Level 1: Beginner (Linux & Container Foundations)
 | No | Module Directory | Linux Topics | Docker Topics | Scope | Status |
@@ -33,6 +33,12 @@ Every module is interconnected, featuring **10–12 missions per module**, **at 
 | 09 | `09-linux-sysadmin-networking` | `tee`, `diff`, `export`, `useradd`, `groupadd`, `chown`, `free -h`, `uptime`, `ss`, `ip`, `curl -I`, `ping`, `getent` | `docker cp`, package & user management inside Linux containers | 10 Missions | 🟢 Ready |
 | 10 | `10-docker-registry-dan-lifecycle-pro` | Tarball management, REST API checks, disk audits | `ARG` vs `ENV`, `ENTRYPOINT` vs `CMD`, `history`, `diff`, `commit`, `save`/`load`, `export`/`import`, Local Registry `registry:2`, `push`/`pull`, `system df` | 10 Missions | 🟢 Ready |
 
+### Level 5: Industry Boss Labs (10/10 Real-World Problem Solving)
+| No | Module Directory | Focus | Challenge Type | Scope | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 11 | `11-incident-response-broken-stack` | 02:00 AM On-Call Incident: Broken multi-container production stack (8 hidden interlocking bugs) | Zero-hint root-cause debugging & post-mortem | 6 Incident Tickets | 🔥 Boss Lab |
+| 12 | `12-sre-forensics-optimization-and-automation` | Brute-force & latency `awk` forensics, Dockerfile hardening (<65MB, non-root, `HEALTHCHECK`), idempotent backup retention & auto-remediation watchdog | Production gates & edge-case testing | 6 SRE Gates | 🔥 Boss Lab |
+
 ---
 
 ## Check Pending Modules
@@ -40,4 +46,4 @@ From the `bootcamp/` root directory, run:
 ```bash
 bash cek-progres.sh
 ```
-This script checks all **10 modules** and displays their status (`NOT STARTED`, `IN PROGRESS`, or `PASSED`).
+This script checks all **12 modules** and displays their status (`NOT STARTED`, `IN PROGRESS`, or `PASSED`).

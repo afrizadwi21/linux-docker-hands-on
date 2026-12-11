@@ -12,7 +12,7 @@ Each module includes:
 - Docker Engine & Docker Compose v2 (`docker compose version`)
 
 ## Curriculum Overview
-See the full **10-module** roadmap (102 missions, 210+ tasks) from **Beginner → Intermediate → Advanced → Professional** in [ROADMAP.md](./ROADMAP.md).
+See the full **12-module** roadmap (including 2 industry-grade **Boss / Incident Labs**) from **Beginner → Intermediate → Advanced → Professional → On-Call SRE** in [ROADMAP.md](./ROADMAP.md).
 
 ## Check Overall Progress
 Run the progress tracker from the root directory to see which modules are completed or pending:
