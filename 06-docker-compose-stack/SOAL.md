@@ -36,31 +36,31 @@ Perbarui `lab/stack/compose.yaml`:
 1. **Aksi 3a:** Pasang named volume **`cache-data`** ke `/data` di service `cache` (deklarasikan `volumes: cache-data:` di level root).
 2. **Aksi 3b:** Tambahkan `healthcheck` pada `cache` (`test: ["CMD", "redis-cli", "ping"]`, `interval: 5s`, `retries: 5`) dan `depends_on` pada `web` agar menunggu `cache` berstatus `service_healthy`.
 
-### Misi 4 — Menjalankan Stack (`docker compose up -d` & `ps`)
-1. **Aksi 4a:** Masuk ke `lab/stack/` lalu jalankan seluruh stack di background (`docker compose up -d`).
-2. **Aksi 4b:** Simpan status service (`docker compose ps`) ke `jawaban/04-compose-ps.txt`.
+### Misi 4 — Menjalankan Stack
+1. **Aksi 4a:** Masuk ke `lab/stack/` lalu jalankan seluruh stack di *background*.
+2. **Aksi 4b:** Simpan daftar status service yang berjalan di stack tersebut ke `jawaban/04-compose-ps.txt`.
 
-### Misi 5 — Menguji Kedua Service (`exec` & `curl`)
-1. **Aksi 5a:** Jalankan `docker compose exec cache redis-cli ping` dari `lab/stack/` dan simpan output-nya (`PONG`) ke `jawaban/05-redis.txt`.
-2. **Aksi 5b:** Uji web service dari host dengan `curl -s http://localhost:8095` dan simpan ke `jawaban/05-web.txt`.
+### Misi 5 — Menguji Kedua Service
+1. **Aksi 5a:** Jalankan perintah `redis-cli ping` di dalam service `cache` dari `lab/stack/` dan simpan output-nya ke `jawaban/05-redis.txt`.
+2. **Aksi 5b:** Uji web service dari host pada port `8095` dan simpan respons HTML-nya ke `jawaban/05-web.txt`.
 
-### Misi 6 — Membaca Log Multi-Service (`docker compose logs`)
+### Misi 6 — Membaca Log Multi-Service
 1. **Aksi 6a:** Simpan log service `cache` ke `jawaban/06-logs.txt`.
-2. **Aksi 6b:** Tambahkan (`>>`) log service `web` ke `jawaban/06-logs.txt`.
+2. **Aksi 6b:** Tambahkan log service `web` ke bagian bawah `jawaban/06-logs.txt`.
 
 ### Misi 7 — Menulis & Membaca Data di Redis
-1. **Aksi 7a:** Simpan key `status_misi` dengan nilai `BERHASIL` ke Redis melalui `docker compose exec cache redis-cli set status_misi BERHASIL`.
-2. **Aksi 7b:** Baca nilainya (`redis-cli get status_misi`) dan simpan ke `jawaban/07-redis-data.txt`.
+1. **Aksi 7a:** Simpan key `status_misi` dengan nilai `BERHASIL` ke dalam service `cache`.
+2. **Aksi 7b:** Baca kembali nilai key `status_misi` tersebut dan simpan ke `jawaban/07-redis-data.txt`.
 
 ### Misi 8 — Menguji Persistensi Data Setelah Restart
-1. **Aksi 8a:** Restart service `cache` dengan `docker compose restart cache` (tunggu beberapa detik).
-2. **Aksi 8b:** Baca kembali `status_misi` dari Redis dan simpan ke `jawaban/08-after-restart.txt` untuk membuktikan data tidak hilang!
+1. **Aksi 8a:** Restart service `cache` pada stack.
+2. **Aksi 8b:** Baca kembali key `status_misi` dari Redis dan simpan ke `jawaban/08-after-restart.txt` untuk membuktikan data tidak hilang!
 
-### Misi 9 — Scaling Service (`--scale`)
+### Misi 9 — Scaling Service
 Di folder `lab/worker-stack/` sudah ada `compose.yaml` sederhana dengan service `worker`.
-1. **Aksi 9a:** Masuk ke `lab/worker-stack/` dan jalankan `docker compose up -d --scale worker=3`.
-2. **Aksi 9b:** Simpan output `docker compose ps` dari `lab/worker-stack/` ke `jawaban/09-scale.txt`.
+1. **Aksi 9a:** Masuk ke `lab/worker-stack/` dan jalankan service `worker` sebanyak **3 replika/instance** di *background*.
+2. **Aksi 9b:** Simpan daftar status service dari `lab/worker-stack/` ke `jawaban/09-scale.txt`.
 
-### Misi 10 — Teardown Bersih (`docker compose down -v`)
-1. **Aksi 10a:** Matikan `lab/worker-stack` dengan `docker compose down -v`.
-2. **Aksi 10b:** Matikan `lab/stack` dengan `docker compose down` *(tanpa `-v` atau dengan `-v` setelah `check.sh`? Di `check.sh`, pastikan `worker-stack` sudah down; `lab/stack` boleh tetap jalan atau sudah down — kita cek `worker-stack` sudah tidak ada container-nya!)*.
+### Misi 10 — Teardown Bersih
+1. **Aksi 10a:** Matikan `lab/worker-stack` beserta seluruh container, network, dan volume-nya.
+2. **Aksi 10b:** *(Opsional setelah cek)* Kamu juga bisa mematikan `lab/stack` setelah selesai praktik.

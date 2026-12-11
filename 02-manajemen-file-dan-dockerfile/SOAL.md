@@ -39,24 +39,24 @@ bash check.sh
 1. **Aksi 5a:** Hapus semua file `temp_*.tmp` di dalam `lab/inbox/`.
 2. **Aksi 5b:** Hapus seluruh folder `lab/folder-rusak/` beserta isinya.
 
-### Misi 6 — Mengelola Image Docker (`docker pull`, `docker images`)
-1. **Aksi 6a:** Tarik image `busybox:latest` dengan `docker pull`.
-2. **Aksi 6b:** Simpan daftar image lokal (`docker images`) ke `jawaban/06-images.txt`.
+### Misi 6 — Mengelola Image Docker
+1. **Aksi 6a:** Tarik (*pull*) image `busybox:latest` ke lokal.
+2. **Aksi 6b:** Simpan daftar seluruh image lokal ke `jawaban/06-images.txt`.
 
-### Misi 7 — Menulis `Dockerfile` Web Pertama (`FROM`, `ENV`, `COPY`)
+### Misi 7 — Menulis `Dockerfile` Web Pertama
 Di `lab/proyek-web/Dockerfile`, tulis `Dockerfile` dengan ketentuan:
-1. **Aksi 7a:** Menggunakan base image `nginx:alpine` dan menetapkan `ENV APP_ENV=staging`.
+1. **Aksi 7a:** Menggunakan base image `nginx:alpine` dan menetapkan environment variable `APP_ENV=staging`.
 2. **Aksi 7b:** Menyalin seluruh isi `src/` (dari `lab/proyek-web/src/`) ke `/usr/share/nginx/html/`.
 
-### Misi 8 — Build & Jalankan Custom Image (`docker build`, `docker run -d`)
+### Misi 8 — Build & Jalankan Custom Image
 1. **Aksi 8a:** Build `lab/proyek-web/Dockerfile` menjadi image **`spacedock-app:v1`**.
-2. **Aksi 8b:** Jalankan image `spacedock-app:v1` di background sebagai container **`app-v1`** pada port **`8091:80`**.
+2. **Aksi 8b:** Jalankan image `spacedock-app:v1` di *background* sebagai container **`app-v1`** pada port **`8091:80`**.
 
 ### Misi 9 — Dockerfile dengan `WORKDIR`, `RUN`, dan `CMD`
 Di folder `lab/cli-tool/` sudah ada script `info.sh`.
-1. **Aksi 9a:** Buat `lab/cli-tool/Dockerfile` berbasis `alpine:latest` dengan `WORKDIR /app`, menginstall `curl` (`RUN apk add --no-cache curl`), menyalin `info.sh` ke `/app/info.sh`, membuatnya executable (`RUN chmod +x /app/info.sh`), dan `CMD ["/app/info.sh"]`.
-2. **Aksi 9b:** Build sebagai **`spacedock-cli:1.0`**, lalu jalankan `--rm` dan simpan output-nya ke `jawaban/09-cli.txt`.
+1. **Aksi 9a:** Buat `lab/cli-tool/Dockerfile` berbasis `alpine:latest` dengan direktori kerja `/app`, menginstall paket `curl` (pakai `apk`), menyalin `info.sh` ke `/app/info.sh`, membuatnya *executable*, dan menjalankannya sebagai perintah utama container (`CMD`).
+2. **Aksi 9b:** Build sebagai **`spacedock-cli:1.0`**, lalu jalankan sekali jalan (otomatis terhapus) dan simpan output-nya ke `jawaban/09-cli.txt`.
 
-### Misi 10 — Tagging & Hapus Image (`docker tag`, `docker rmi`)
+### Misi 10 — Tagging & Hapus Image
 1. **Aksi 10a:** Beri tag baru `spacedock-app:latest` dari image `spacedock-app:v1`.
-2. **Aksi 10b:** Hapus image `busybox:latest` dari sistem menggunakan `docker rmi busybox:latest`.
+2. **Aksi 10b:** Hapus image `busybox:latest` dari sistem lokal.
