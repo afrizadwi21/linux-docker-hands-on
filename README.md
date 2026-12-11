@@ -12,7 +12,13 @@ Setiap modul dilengkapi dengan:
 - Docker Engine & Docker Compose (`docker compose version`)
 
 ## Daftar Kurikulum
-Lihat peta lengkap 8 modul dari **Beginner → Intermediate → Advanced → Professional** di [ROADMAP.md](./ROADMAP.md).
+Lihat peta lengkap **10 modul** (102 misi, 210+ aksi) dari **Beginner → Intermediate → Advanced → Professional** di [ROADMAP.md](./ROADMAP.md).
+
+## Cek Progres Semua Modul
+Untuk melihat modul mana saja yang sudah lulus dan mana yang belum dikerjakan:
+```bash
+bash cek-progres.sh
+```
 
 ## Cara Menjalankan Modul
 ```bash
