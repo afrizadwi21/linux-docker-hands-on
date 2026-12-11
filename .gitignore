@@ -1,0 +1,10 @@
+# Abaikan folder lab & jawaban yang digenerate otomatis oleh setup.sh
+**/lab/
+**/jawaban/
+
+# Abaikan file environment lokal & arsip sementara
+**/.env
+*.tar.gz
+*.zip
+*.log
+.DS_Store
