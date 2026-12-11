@@ -3,16 +3,16 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB_DIR="$SCRIPT_DIR/lab"
-JAWABAN_DIR="$SCRIPT_DIR/jawaban"
+ANSWERS_DIR="$SCRIPT_DIR/answers"
 
 if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
-  echo "[ERROR] Docker tidak tersedia atau daemon tidak berjalan."
+  echo "[ERROR] Docker is not available or the daemon is not running."
   exit 1
 fi
 
-echo "[INFO] Menyiapkan lab Modul 10..."
-rm -rf "$LAB_DIR" "$JAWABAN_DIR"
-mkdir -p "$JAWABAN_DIR" "$LAB_DIR/arg-app" "$LAB_DIR/entry-app"
+echo "[INFO] Provisioning Module 10 lab..."
+rm -rf "$LAB_DIR" "$ANSWERS_DIR" "$SCRIPT_DIR/jawaban"
+mkdir -p "$ANSWERS_DIR" "$LAB_DIR/arg-app" "$LAB_DIR/entry-app"
 
 for c in dirty-box local-registry; do
   docker rm -f "$c" >/dev/null 2>&1 || true
@@ -31,6 +31,6 @@ docker run -d --name dirty-box alpine:latest sh -c '
 ' >/dev/null
 
 echo "=========================================================="
-echo "  Setup Modul 10 selesai! Baca SOAL.md lalu cek dengan:"
+echo "  Module 10 Setup complete! Read SOAL.md and check with:"
 echo "    bash check.sh"
 echo "=========================================================="

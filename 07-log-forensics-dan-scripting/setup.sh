@@ -3,16 +3,16 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB_DIR="$SCRIPT_DIR/lab"
-JAWABAN_DIR="$SCRIPT_DIR/jawaban"
+ANSWERS_DIR="$SCRIPT_DIR/answers"
 
 if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
-  echo "[ERROR] Docker tidak tersedia atau daemon tidak berjalan."
+  echo "[ERROR] Docker is not available or the daemon is not running."
   exit 1
 fi
 
-echo "[INFO] Menyiapkan lab Modul 07..."
-rm -rf "$LAB_DIR" "$JAWABAN_DIR"
-mkdir -p "$JAWABAN_DIR" "$LAB_DIR/logs" "$LAB_DIR/configs" "$LAB_DIR/scripts"
+echo "[INFO] Provisioning Module 07 lab..."
+rm -rf "$LAB_DIR" "$ANSWERS_DIR" "$SCRIPT_DIR/jawaban"
+mkdir -p "$ANSWERS_DIR" "$LAB_DIR/logs" "$LAB_DIR/configs" "$LAB_DIR/scripts"
 
 cat <<'EOF' > "$LAB_DIR/logs/access.log"
 10.0.0.5 GET /index.html 200 1200
@@ -24,10 +24,10 @@ cat <<'EOF' > "$LAB_DIR/logs/access.log"
 EOF
 
 cat <<'EOF' > "$LAB_DIR/configs/app.conf"
-# Konfigurasi Aplikasi SpaceDock
+# SpaceDock Application Config
 APP_ENV=staging
 API_URL=https://staging.spacedock.local
-# Batas koneksi
+# Connection limit
 MAX_CONN=100
 EOF
 
@@ -50,6 +50,6 @@ docker run --name sim-dead-1 alpine:latest echo "dead1" >/dev/null
 docker run --name sim-dead-2 alpine:latest echo "dead2" >/dev/null
 
 echo "=========================================================="
-echo "  Setup Modul 07 selesai! Baca SOAL.md lalu cek dengan:"
+echo "  Module 07 Setup complete! Read SOAL.md and check with:"
 echo "    bash check.sh"
 echo "=========================================================="

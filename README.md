@@ -1,31 +1,31 @@
 # Linux + Docker Hands-On Bootcamp (Beginner → Professional)
 
-Repositori dokumentasi pembelajaran **Linux CLI** dan **Docker** berbasis praktik langsung (*hands-on*).  
-Setiap modul dilengkapi dengan:
-- `SOAL.md` — Skenario misi & daftar soal bertingkat (minimal 2 aksi per misi, saling berkaitan).
-- `setup.sh` — Script otomatis untuk membangun direktori lab dan container simulasi.
-- `check.sh` — Validator otomatis untuk menguji hasil pekerjaanmu (`PASS` / `FAIL`).
+A hands-on learning repository combining **Linux CLI** and **Docker** from Beginner to Production-Ready Professional.  
+Each module includes:
+- `SOAL.md` — Mission scenario and multi-step exercises (minimum 2 tasks per mission, interconnected, no command spoilers).
+- `setup.sh` — Automated script to provision the local lab directories and simulation containers.
+- `check.sh` — Automated grading script to verify your work (`PASS` / `FAIL`).
 
-## Prasyarat
-- OS Linux (atau WSL2)
+## Prerequisites
+- Linux OS (or WSL2)
 - Bash
-- Docker Engine & Docker Compose (`docker compose version`)
+- Docker Engine & Docker Compose v2 (`docker compose version`)
 
-## Daftar Kurikulum
-Lihat peta lengkap **10 modul** (102 misi, 210+ aksi) dari **Beginner → Intermediate → Advanced → Professional** di [ROADMAP.md](./ROADMAP.md).
+## Curriculum Overview
+See the full **10-module** roadmap (102 missions, 210+ tasks) from **Beginner → Intermediate → Advanced → Professional** in [ROADMAP.md](./ROADMAP.md).
 
-## Cek Progres Semua Modul
-Untuk melihat modul mana saja yang sudah lulus dan mana yang belum dikerjakan:
+## Check Overall Progress
+Run the progress tracker from the root directory to see which modules are completed or pending:
 ```bash
 bash cek-progres.sh
 ```
 
-## Cara Menjalankan Modul
+## How to Start a Module
 ```bash
 cd 01-navigasi-dan-container-pertama
 bash setup.sh
-# Baca SOAL.md dan kerjakan di terminal
+# Read SOAL.md and complete all missions in your terminal
 bash check.sh
 ```
 
-> **Catatan GitHub:** Folder `lab/` dan `jawaban/` otomatis diabaikan oleh `.gitignore` agar repositori tetap bersih berisi kurikulum, soal, dan script lab saja.
+> **Note:** Auto-generated `lab/` and `answers/` directories are excluded via `.gitignore` so the repository stays clean.

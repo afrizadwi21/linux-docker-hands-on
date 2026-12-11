@@ -1,60 +1,60 @@
-# Modul 04 — Permission, Links & Container Security
+# Module 04 — Permissions, Links & Container Security
 
-**Materi Linux:** `chmod` (oktal & simbolik), `id`, `whoami`, `ln -s` (symbolic link), `ln` (hard link), `stat`  
-**Materi Docker:** `--user`, `Dockerfile` non-root `USER`, `COPY --chown`, memperbaiki *Permission Denied* pada bind mount, `--read-only` + `--tmpfs`
+**Linux Topics:** `chmod` (octal & symbolic), `id`, `whoami`, `ln -s`, `ln`, `stat`  
+**Docker Topics:** `--user`, non-root `USER` in Dockerfile, `COPY --chown`, debugging *Permission Denied* on bind mounts, `--read-only` + `--tmpfs`
 
 ---
 
-## Persiapan
+## Setup
 ```bash
 bash setup.sh
 ```
-Cek progres kapan saja dengan:
+Check your score anytime with:
 ```bash
 bash check.sh
 ```
 
 ---
 
-## 10 Misi Saling Berkaitan
+## 10 Interconnected Missions
 
-### Misi 1 — `chmod` Mode Oktal
-1. **Aksi 1a:** Ubah permission `lab/scripts/deploy.sh` menjadi **`755`** (`rwxr-xr-x`).
-2. **Aksi 1b:** Ubah permission `lab/secrets/api.key` menjadi **`600`** (`rw-------`) agar hanya pemilik yang bisa membaca/menulis.
+### Mission 1 — Octal Permissions
+1. **Task 1a:** Change permissions of `lab/scripts/deploy.sh` to **`755`** (`rwxr-xr-x`).
+2. **Task 1b:** Change permissions of `lab/secrets/api.key` to **`600`** (`rw-------`) so only the owner can read/write.
 
-### Misi 2 — Hak Akses Mode Simbolik
-1. **Aksi 2a:** Tambahkan izin eksekusi pada `lab/scripts/backup.sh` menggunakan mode simbolik.
-2. **Aksi 2b:** Cabut semua akses untuk *others* pada `lab/secrets/db.pass` menggunakan mode simbolik.
+### Mission 2 — Symbolic Permissions
+1. **Task 2a:** Add execute permission to `lab/scripts/backup.sh` using symbolic mode.
+2. **Task 2b:** Revoke all permissions for *others* on `lab/secrets/db.pass` using symbolic mode.
 
-### Misi 3 — Symbolic Link vs Hard Link
-1. **Aksi 3a:** Di dalam `lab/links/`, buat **symbolic link** bernama `app-aktif.conf` yang mengarah ke `../configs/prod.conf`.
-2. **Aksi 3b:** Buat **hard link** bernama `lab/links/prod-hard.conf` yang terhubung ke `lab/configs/prod.conf`.
+### Mission 3 — Symbolic Links vs Hard Links
+1. **Task 3a:** Inside `lab/links/`, create a **symbolic link** named `app-aktif.conf` pointing to `../configs/prod.conf`.
+2. **Task 3b:** Create a **hard link** named `lab/links/prod-hard.conf` linked to `lab/configs/prod.conf`.
 
-### Misi 4 — Identitas User & Metadata File
-1. **Aksi 4a:** Simpan informasi UID/GID user kamu saat ini (`id`) ke `jawaban/04-id.txt`.
-2. **Aksi 4b:** Tampilkan permission dalam format oktal dan nama file dari `lab/secrets/api.key`, simpan ke `jawaban/04-stat.txt`.
+### Mission 4 — User Identity & File Metadata
+1. **Task 4a:** Save your current user's UID/GID info (`id`) to `answers/04-id.txt`.
+2. **Task 4b:** Output the octal permissions and filename of `lab/secrets/api.key` and save to `answers/04-stat.txt`.
 
-### Misi 5 — Menjalankan Container sebagai Non-Root
-1. **Aksi 5a:** Jalankan container sementara `alpine:latest` secara default (tanpa mengubah user) untuk mengecek `whoami`, simpan ke `jawaban/05-root.txt`.
-2. **Aksi 5b:** Jalankan container sementara `alpine:latest` sebagai UID/GID `1000:1000` untuk mengecek `id -u`, simpan ke `jawaban/05-nonroot.txt`.
+### Mission 5 — Running Containers as Non-Root
+1. **Task 5a:** Run an ephemeral `alpine:latest` container with default user settings to check `whoami`, and save to `answers/05-root.txt`.
+2. **Task 5b:** Run an ephemeral `alpine:latest` container as UID/GID `1000:1000` to check `id -u`, and save to `answers/05-nonroot.txt`.
 
-### Misi 6 — Membangun Image dengan Non-Root `USER`
-Di `lab/secure-app/` sudah ada `app.sh`.
-1. **Aksi 6a:** Buat `lab/secure-app/Dockerfile` berbasis `alpine:latest` yang membuat user `appuser`, menyalin `app.sh` ke `/home/appuser/app.sh` dengan kepemilikan `appuser:appuser`, memberi izin eksekusi, menetapkan user aktif container ke `appuser`, serta menjalankan `/home/appuser/app.sh` sebagai perintah utama.
-2. **Aksi 6b:** Build image tersebut sebagai **`spacedock-secure:1.0`**.
+### Mission 6 — Building an Image with Non-Root `USER`
+Inside `lab/secure-app/`, `app.sh` is already provided.
+1. **Task 6a:** Create `lab/secure-app/Dockerfile` based on `alpine:latest` that creates user `appuser`, copies `app.sh` to `/home/appuser/app.sh` owned by `appuser:appuser`, makes it executable, switches the active container user to `appuser`, and runs `/home/appuser/app.sh` as the default command.
+2. **Task 6b:** Build the image as **`spacedock-secure:1.0`**.
 
-### Misi 7 — Menguji Batasan Container Non-Root
-1. **Aksi 7a:** Jalankan `spacedock-secure:1.0` (sekali jalan) dan simpan output-nya ke `jawaban/07-whoami.txt`.
-2. **Aksi 7b:** Jalankan `spacedock-secure:1.0` (sekali jalan) untuk mencoba membuat file `/root/hack.txt`, lalu simpan pesan error *Permission denied*-nya ke `jawaban/07-denied.txt`.
+### Mission 7 — Testing Non-Root Container Restrictions
+1. **Task 7a:** Run `spacedock-secure:1.0` (ephemeral) and save its output to `answers/07-whoami.txt`.
+2. **Task 7b:** Run `spacedock-secure:1.0` (ephemeral) attempting to create `/root/hack.txt`, and save the *Permission denied* error to `answers/07-denied.txt`.
 
-### Misi 8 — Mengatasi *Permission Denied* pada Bind Mount
-`setup.sh` membuat folder `lab/shared-out` dengan permission `555` (tidak bisa ditulisi).
-1. **Aksi 8a:** Ubah permission `lab/shared-out` agar bisa ditulisi (`755` atau `775`).
-2. **Aksi 8b:** Jalankan container sementara `alpine:latest` menggunakan UID/GID user kamu saat ini dengan *bind mount* `lab/shared-out` ke `/out` untuk membuat `/out/hasil.txt` berisi `Write OK`.
+### Mission 8 — Fixing *Permission Denied* on Bind Mounts
+`setup.sh` created `lab/shared-out` with `555` permissions (not writable).
+1. **Task 8a:** Update `lab/shared-out` permissions so it is writable (`755` or `775`).
+2. **Task 8b:** Run an ephemeral `alpine:latest` container using your current host UID/GID with a bind mount from `lab/shared-out` to `/out`, and create `/out/hasil.txt` containing `Write OK`.
 
-### Misi 9 — Container Filesystem Read-Only + `tmpfs`
-1. **Aksi 9a:** Jalankan container `alpine:latest` bernama **`ro-box`** (`sleep 3600`) dengan root filesystem bersifat *read-only*, tetapi mount `/tmp` sebagai *tmpfs* agar bisa ditulisi sementara.
-2. **Aksi 9b:** Uji di dalam `ro-box` dengan menulis `TMPFS_OK` ke `/tmp/ok.txt`, lalu simpan isinya ke `jawaban/09-tmpfs.txt`.
+### Mission 9 — Read-Only Container Filesystem + `tmpfs`
+1. **Task 9a:** Run an `alpine:latest` container named **`ro-box`** (`sleep 3600`) with a read-only root filesystem, while mounting `/tmp` as a writable *tmpfs*.
+2. **Task 9b:** Test writing `TMPFS_OK` to `/tmp/ok.txt` inside `ro-box`, and save its contents to `answers/09-tmpfs.txt`.
 
-### Misi 10 — Audit User Default Image
-1. **Aksi 10a:** Periksa konfigurasi user default dari image `nginx:alpine` dan `spacedock-secure:1.0`, lalu simpan hasil keduanya ke `jawaban/10-audit-user.txt`.
+### Mission 10 — Image Default User Audit
+1. **Task 10a:** Inspect the default configured user for `nginx:alpine` and `spacedock-secure:1.0`, and save both results to `answers/10-audit-user.txt`.

@@ -1,8 +1,9 @@
-# Abaikan folder lab & jawaban yang digenerate otomatis oleh setup.sh
+# Ignore auto-generated lab & answers directories
 **/lab/
+**/answers/
 **/jawaban/
 
-# Abaikan file environment lokal & arsip sementara
+# Ignore local environment files & temporary archives
 **/.env
 *.tar.gz
 *.zip

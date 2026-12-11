@@ -1,59 +1,59 @@
-# Modul 03 — Olah Teks, Find, Redirection & Docker Volume
+# Module 03 — Text Processing, Find, Redirection & Docker Volumes
 
-**Materi Linux:** `sort`, `uniq -c`, `cut`, `tr`, `find`, `xargs`, `2>`, `2>&1`  
-**Materi Docker:** `docker volume` (*named volume*), *bind mount* (`-v`), *read-only* (`:ro`), backup & restore volume
+**Linux Topics:** `sort`, `uniq`, `cut`, `tr`, `find`, `xargs`, stderr redirection  
+**Docker Topics:** `volume` (named volumes), bind mounts, read-only mounts, volume backup
 
 ---
 
-## Persiapan
+## Setup
 ```bash
 bash setup.sh
 ```
-Cek progres kapan saja dengan:
+Check your score anytime with:
 ```bash
 bash check.sh
 ```
 
 ---
 
-## 10 Misi Saling Berkaitan
+## 10 Interconnected Missions
 
-### Misi 1 — Mengurutkan & Menghitung Frekuensi
-1. **Aksi 1a:** Dari `lab/data/akses.txt`, urutkan lalu hitung jumlah kemunculan tiap endpoint, urutkan dari yang terbanyak, simpan ke `jawaban/01-freq.txt`.
-2. **Aksi 1b:** Simpan daftar endpoint uniknya saja (tanpa duplikat) ke `jawaban/01-unik.txt`.
+### Mission 1 — Sorting & Counting Frequency
+1. **Task 1a:** From `lab/data/akses.txt`, sort and count occurrences of each endpoint, ordered from most frequent to least frequent, and save to `answers/01-freq.txt`.
+2. **Task 1b:** Save only the unique endpoints (no duplicates) to `answers/01-unik.txt`.
 
-### Misi 2 — Memotong Kolom & Transformasi Huruf
-1. **Aksi 2a:** Dari `lab/data/users.csv` (dipisahkan koma `,`), ambil kolom ke-1 (nama) dan ke-3 (role), simpan ke `jawaban/02-kolom.txt`.
-2. **Aksi 2b:** Ubah seluruh isi `jawaban/02-kolom.txt` menjadi HURUF KAPITAL, simpan ke `jawaban/02-kapital.txt`.
+### Mission 2 — Column Extraction & Character Transformation
+1. **Task 2a:** From `lab/data/users.csv` (comma-separated), extract column 1 (name) and column 3 (role), and save to `answers/02-kolom.txt`.
+2. **Task 2b:** Convert the entire contents of `answers/02-kolom.txt` to UPPERCASE and save to `answers/02-kapital.txt`.
 
-### Misi 3 — Pencarian File
-1. **Aksi 3a:** Cari semua file berekstensi `.conf` di dalam `lab/sistem/`, simpan hasilnya ke `jawaban/03-conf.txt`.
-2. **Aksi 3b:** Cari semua file di dalam `lab/sistem/` yang berukuran lebih dari **10KB**, simpan ke `jawaban/03-besar.txt`.
+### Mission 3 — File Search
+1. **Task 3a:** Find all `.conf` files inside `lab/sistem/` and save the paths to `answers/03-conf.txt`.
+2. **Task 3b:** Find all files inside `lab/sistem/` larger than **10KB** and save the paths to `answers/03-besar.txt`.
 
-### Misi 4 — Redirection Error
-1. **Aksi 4a:** Jalankan `ls /jalur-palsu-1 /jalur-palsu-2` dan arahkan **hanya stderr** ke `jawaban/04-err.txt`.
-2. **Aksi 4b:** Jalankan `ls lab/data/users.csv /jalur-palsu-1` dan arahkan **stdout + stderr** ke `jawaban/04-all.txt`.
+### Mission 4 — Error Redirection
+1. **Task 4a:** Run `ls /jalur-palsu-1 /jalur-palsu-2` and redirect **only stderr** to `answers/04-err.txt`.
+2. **Task 4b:** Run `ls lab/data/users.csv /jalur-palsu-1` and redirect **both stdout and stderr** to `answers/04-all.txt`.
 
-### Misi 5 — Membuat Named Volume
-1. **Aksi 5a:** Buat 2 *named volume* Docker: **`vol-data-app`** dan **`vol-log-app`**.
-2. **Aksi 5b:** Simpan daftar volume yang ada ke `jawaban/05-volumes.txt`.
+### Mission 5 — Creating Named Volumes
+1. **Task 5a:** Create 2 Docker named volumes: **`vol-data-app`** and **`vol-log-app`**.
+2. **Task 5b:** Save the list of existing volumes to `answers/05-volumes.txt`.
 
-### Misi 6 — Menguji Persistensi Named Volume
-1. **Aksi 6a:** Jalankan container sementara `alpine:latest` yang me-mount `vol-data-app` ke `/data` lalu menulis teks `DATA-PERSISTEN-OK` ke `/data/catatan.txt`.
-2. **Aksi 6b:** Jalankan container sementara **kedua** `alpine:latest` yang me-mount `vol-data-app` ke `/data`, baca `/data/catatan.txt`, dan simpan ke `jawaban/06-persisten.txt`.
+### Mission 6 — Testing Named Volume Persistence
+1. **Task 6a:** Run an ephemeral `alpine:latest` container mounting `vol-data-app` at `/data` and write `DATA-PERSISTEN-OK` to `/data/catatan.txt`.
+2. **Task 6b:** Run a **second** ephemeral `alpine:latest` container mounting `vol-data-app` at `/data`, read `/data/catatan.txt`, and save it to `answers/06-persisten.txt`.
 
-### Misi 7 — Bind Mount Web Server
-1. **Aksi 7a:** Jalankan container `nginx:alpine` bernama **`web-bind`** di port **`8092:80`** dengan *bind mount* folder host `lab/web-konten` (gunakan absolute path) ke `/usr/share/nginx/html`.
-2. **Aksi 7b:** Edit `lab/web-konten/index.html` di host agar berisi `Live Bind Mount OK`, lalu verifikasi perubahannya langsung dari dalam container `web-bind`.
+### Mission 7 — Bind Mount Web Server
+1. **Task 7a:** Run an `nginx:alpine` container named **`web-bind`** on port **`8092:80`** bind-mounting host directory `lab/web-konten` (use its absolute path) to `/usr/share/nginx/html`.
+2. **Task 7b:** Edit `lab/web-konten/index.html` on the host to contain `Live Bind Mount OK`, then verify the change from inside `web-bind`.
 
-### Misi 8 — Bind Mount Read-Only
-1. **Aksi 8a:** Jalankan container `alpine:latest` bernama **`config-reader`** (`sleep 3600`) dengan *bind mount* `lab/sistem/rahasia` ke `/etc/appconf` dalam mode **read-only**.
-2. **Aksi 8b:** Coba buat file `/etc/appconf/hack.txt` dari dalam container `config-reader` dan arahkan pesan error-nya ke `jawaban/08-ro-error.txt` untuk membuktikan mount bersifat *read-only*!
+### Mission 8 — Read-Only Bind Mount
+1. **Task 8a:** Run an `alpine:latest` container named **`config-reader`** (`sleep 3600`) bind-mounting `lab/sistem/rahasia` to `/etc/appconf` in **read-only** mode.
+2. **Task 8b:** Attempt to create `/etc/appconf/hack.txt` from inside `config-reader` and redirect the error message to `answers/08-ro-error.txt` to prove the mount is read-only!
 
-### Misi 9 — Pencarian & Operasi Massal
-1. **Aksi 9a:** Cari semua file `*.txt` di dalam `lab/data/` lalu hitung baris tiap file sekaligus totalnya, simpan ke `jawaban/09-total-baris.txt`.
-2. **Aksi 9b:** Cari semua file `*.tmp` di dalam `lab/sistem/` dan hapus semuanya secara otomatis.
+### Mission 9 — Search & Bulk Operations
+1. **Task 9a:** Find all `*.txt` files inside `lab/data/` and count lines per file plus the total, saving to `answers/09-total-baris.txt`.
+2. **Task 9b:** Find all `*.tmp` files inside `lab/sistem/` and delete them automatically.
 
-### Misi 10 — Backup Volume & Hapus Volume
-1. **Aksi 10a:** Backup isi `vol-data-app` menjadi file arsip `jawaban/10-backup-vol.tar.gz` menggunakan container sementara.
-2. **Aksi 10b:** Hapus volume `vol-log-app` yang tidak terpakai.
+### Mission 10 — Volume Backup & Cleanup
+1. **Task 10a:** Back up the contents of `vol-data-app` into `answers/10-backup-vol.tar.gz` using an ephemeral container.
+2. **Task 10b:** Remove the unused `vol-log-app` volume.

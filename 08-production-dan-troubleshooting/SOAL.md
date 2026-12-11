@@ -1,67 +1,67 @@
-# Modul 08 — Production-Grade Docker & Troubleshooting
+# Module 08 — Production-Grade Docker & Troubleshooting
 
-**Materi Linux:** Analisis root-cause, inspeksi exit code, port bentrok, env & permission audit  
-**Materi Docker:** `.dockerignore`, Multi-stage `Dockerfile`, `HEALTHCHECK`, `docker inspect` Go template, `--restart unless-stopped`, debugging container crash
+**Linux Topics:** Root-cause analysis, exit codes, port conflicts, env & permission audits  
+**Docker Topics:** `.dockerignore`, multi-stage `Dockerfile`, `HEALTHCHECK`, `inspect` Go templates, `--restart unless-stopped`, crash debugging
 
 ---
 
-## Persiapan
+## Setup
 ```bash
 bash setup.sh
 ```
-Cek progres kapan saja dengan:
+Check your score anytime with:
 ```bash
 bash check.sh
 ```
 
 ---
 
-## 10 Misi Saling Berkaitan
+## 10 Interconnected Missions
 
-### Misi 1 — Optimasi Build Context dengan `.dockerignore`
-Di `lab/app-besar/` ada folder raksasa `node_modules/`, `.git/`, `secrets/`, dan `debug.log`.
-1. **Aksi 1a:** Buat `lab/app-besar/.dockerignore` yang mengecualikan `node_modules`, `.git`, `secrets`, dan semua file `.log`.
-2. **Aksi 1b:** Build `lab/app-besar/` sebagai **`app-bersih:1.0`**, lalu jalankan container sementara dari image tersebut (otomatis menampilkan isi `/app`) dan simpan output-nya ke `jawaban/01-ls-app.txt` untuk memastikan `node_modules` tidak ikut tersalin.
+### Mission 1 — Optimizing Build Context with `.dockerignore`
+Inside `lab/app-besar/`, there are large `node_modules/`, `.git/`, `secrets/`, and `debug.log` entries.
+1. **Task 1a:** Create `lab/app-besar/.dockerignore` excluding `node_modules`, `.git`, `secrets`, and all `.log` files.
+2. **Task 1b:** Build `lab/app-besar/` as **`app-bersih:1.0`**, then run an ephemeral container from it (it prints `/app` contents) and save the output to `answers/01-ls-app.txt` to prove `node_modules` was excluded.
 
-### Misi 2 — Multi-Stage `Dockerfile` (Image Minimal)
-Di `lab/multi-stage/README.txt` terdapat spesifikasi artefak yang harus dibuat.
-1. **Aksi 2a:** Buat `lab/multi-stage/Dockerfile` dengan 2 stage:
-   - Stage 1 diberi nama alias `builder` (berbasis `alpine:latest`), menyiapkan `/build/app.bin` sesuai `README.txt`.
-   - Stage 2 (berbasis `alpine:latest`), hanya menyalin `/build/app.bin` dari stage `builder` ke `/usr/local/bin/app.bin`, lalu menjadikannya perintah utama container.
-2. **Aksi 2b:** Build sebagai **`app-multi:1.0`**, lalu simpan ukuran image-nya ke `jawaban/02-size.txt`.
+### Mission 2 — Multi-Stage `Dockerfile` (Minimal Image)
+Check `lab/multi-stage/README.txt` for the build artifact specification.
+1. **Task 2a:** Create `lab/multi-stage/Dockerfile` with 2 stages:
+   - Stage 1 aliased as `builder` (based on `alpine:latest`), creating `/build/app.bin` per `README.txt`.
+   - Stage 2 (based on `alpine:latest`), copying only `/build/app.bin` from `builder` to `/usr/local/bin/app.bin` and setting it as the default command.
+2. **Task 2b:** Build as **`app-multi:1.0`**, and save its image size to `answers/02-size.txt`.
 
-### Misi 3 — `HEALTHCHECK` di Dockerfile
-1. **Aksi 3a:** Buat `lab/health-app/Dockerfile` berbasis `nginx:alpine` dengan instruksi `HEALTHCHECK` yang mengecek endpoint `http://localhost/` setiap 5 detik (timeout 3 detik, 3 kali retries). Build sebagai **`health-web:1.0`**.
-2. **Aksi 3b:** Jalankan `health-web:1.0` sebagai container **`web-sehat`** di *background*, tunggu beberapa detik hingga status kesehatannya `healthy`, lalu simpan status kesehatan tersebut ke `jawaban/03-health.txt`.
+### Mission 3 — `HEALTHCHECK` in Dockerfile
+1. **Task 3a:** Create `lab/health-app/Dockerfile` based on `nginx:alpine` with a `HEALTHCHECK` instruction polling `http://localhost/` every 5 seconds (timeout 3s, 3 retries). Build as **`health-web:1.0`**.
+2. **Task 3b:** Run `health-web:1.0` in the background as **`web-sehat`**, wait a few seconds until its health status becomes `healthy`, and save that health status to `answers/03-health.txt`.
 
-### Misi 4 — Inspeksi Detail Container
-1. **Aksi 4a:** Ambil nilai **ExitCode** dari container **`broken-exit`**, simpan ke `jawaban/04-exitcode.txt`.
-2. **Aksi 4b:** Ambil nilai **RestartCount** dari **`web-sehat`**, simpan ke `jawaban/04-restarts.txt`.
+### Mission 4 — Container Inspection Details
+1. **Task 4a:** Retrieve the **ExitCode** of **`broken-exit`**, and save it to `answers/04-exitcode.txt`.
+2. **Task 4b:** Retrieve the **RestartCount** of **`web-sehat`**, and save it to `answers/04-restarts.txt`.
 
-### Misi 5 — Debug Case 1: Container Crash Langsung Mati
-`setup.sh` menjalankan **`broken-cmd`** yang langsung mati.
-1. **Aksi 5a:** Periksa log **`broken-cmd`** dan simpan pesan error-nya ke `jawaban/05-rootcause.txt`.
-2. **Aksi 5b:** Jalankan container perbaikannya bernama **`fixed-cmd`** dari `alpine:latest` dengan perintah `sleep 3600`.
+### Mission 5 — Debug Case 1: Immediate Container Crash
+`setup.sh` started **`broken-cmd`**, which exited immediately.
+1. **Task 5a:** Inspect the logs of **`broken-cmd`** and save the error message to `answers/05-rootcause.txt`.
+2. **Task 5b:** Run a fixed container named **`fixed-cmd`** from `alpine:latest` executing `sleep 3600`.
 
-### Misi 6 — Debug Case 2: Missing Environment Variable
-`setup.sh` menjalankan **`broken-env`** yang crash karena environment variable wajib hilang.
-1. **Aksi 6a:** Cek log **`broken-env`** untuk menemukan nama variable yang hilang, simpan ke `jawaban/06-missing-env.txt`.
-2. **Aksi 6b:** Jalankan container perbaikannya bernama **`fixed-env`** dari `alpine:latest` (`sleep 3600`) dengan menyertakan environment variable yang hilang tersebut bernilai `localhost`.
+### Mission 6 — Debug Case 2: Missing Environment Variable
+`setup.sh` started **`broken-env`**, which crashed due to a missing required environment variable.
+1. **Task 6a:** Inspect the logs of **`broken-env`** to identify the missing variable name, and save it to `answers/06-missing-env.txt`.
+2. **Task 6b:** Run a fixed container named **`fixed-env`** from `alpine:latest` (`sleep 3600`) with that missing environment variable set to `localhost`.
 
-### Misi 7 — Debug Case 3: Port Conflict (`8099`)
-Container **`port-blocker`** sudah memonopoli port `8099`.
-1. **Aksi 7a:** Hentikan dan hapus **`port-blocker`**.
-2. **Aksi 7b:** Jalankan `nginx:alpine` bernama **`port-winner`** di port **`8099:80`**.
+### Mission 7 — Debug Case 3: Port Conflict (`8099`)
+Container **`port-blocker`** is currently occupying port `8099`.
+1. **Task 7a:** Stop and remove **`port-blocker`**.
+2. **Task 7b:** Run an `nginx:alpine` container named **`port-winner`** on port **`8099:80`**.
 
-### Misi 8 — Debug Case 4: Script Tidak Executable di Image
-Di `lab/broken-perm/` ada `Dockerfile` yang gagal saat dijalankan karena `/app/start.sh` tidak punya izin eksekusi.
-1. **Aksi 8a:** Perbaiki `lab/broken-perm/Dockerfile` agar `/app/start.sh` bisa dieksekusi di dalam image.
-2. **Aksi 8b:** Build sebagai **`fixed-perm:1.0`**, lalu jalankan sekali jalan dan simpan output-nya ke `jawaban/08-perm-ok.txt`.
+### Mission 8 — Debug Case 4: Non-Executable Script in Image
+`lab/broken-perm/Dockerfile` fails at runtime because `/app/start.sh` lacks execute permission.
+1. **Task 8a:** Fix `lab/broken-perm/Dockerfile` so `/app/start.sh` is executable inside the image.
+2. **Task 8b:** Build as **`fixed-perm:1.0`**, run it once (ephemeral), and save the output to `answers/08-perm-ok.txt`.
 
-### Misi 9 — Restart Policy (`unless-stopped`)
-1. **Aksi 9a:** Jalankan `nginx:alpine` bernama **`web-resilient`** dengan *restart policy* `unless-stopped`.
-2. **Aksi 9b:** Inspeksi dan simpan nama *restart policy* container **`web-resilient`** ke `jawaban/09-policy.txt`.
+### Mission 9 — Restart Policy (`unless-stopped`)
+1. **Task 9a:** Run an `nginx:alpine` container named **`web-resilient`** with the `unless-stopped` restart policy.
+2. **Task 9b:** Inspect and save the restart policy name of **`web-resilient`** to `answers/09-policy.txt`.
 
-### Misi 10 — Final Production Audit
-1. **Aksi 10a:** Simpan daftar seluruh container yang sedang berjalan dengan format `<Nama> -> <Status>` ke `jawaban/10-final-audit.txt`.
-2. **Aksi 10b:** Pastikan `web-sehat`, `fixed-cmd`, `fixed-env`, `port-winner`, dan `web-resilient` semuanya muncul dan berstatus `Up` di audit tersebut!
+### Mission 10 — Final Production Audit
+1. **Task 10a:** Save a list of all running containers formatted as `<Name> -> <Status>` to `answers/10-final-audit.txt`.
+2. **Task 10b:** Verify that `web-sehat`, `fixed-cmd`, `fixed-env`, `port-winner`, and `web-resilient` all appear as `Up` in that audit!

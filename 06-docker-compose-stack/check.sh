@@ -3,91 +3,91 @@ set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB_DIR="$SCRIPT_DIR/lab"
-JAWABAN_DIR="$SCRIPT_DIR/jawaban"
+ANSWERS_DIR="$SCRIPT_DIR/answers"
 
 PASS_COUNT=0
 TOTAL=10
 
-report_pass() { echo "[PASS] Misi $1 - $2"; PASS_COUNT=$((PASS_COUNT + 1)); }
-report_fail() { echo "[FAIL] Misi $1 - $2"; }
+report_pass() { echo "[PASS] Mission $1 - $2"; PASS_COUNT=$((PASS_COUNT + 1)); }
+report_fail() { echo "[FAIL] Mission $1 - $2"; }
 
 echo "=========================================================="
-echo "  Verifikasi Modul 06: Docker Compose Stack"
+echo "  Module 06 Verification: Docker Compose Stack"
 echo "=========================================================="
 
-# Misi 1
-if [[ -f "$LAB_DIR/stack/.env" && -f "$JAWABAN_DIR/01-config.txt" ]] && grep -q "WEB_PORT=8095" "$LAB_DIR/stack/.env" && grep -q "8095" "$JAWABAN_DIR/01-config.txt"; then
-  report_pass 1 "File .env dan validasi docker compose config berhasil!"
+# Mission 1
+if [[ -f "$LAB_DIR/stack/.env" && -f "$ANSWERS_DIR/01-config.txt" ]] && grep -q "WEB_PORT=8095" "$LAB_DIR/stack/.env" && grep -q "8095" "$ANSWERS_DIR/01-config.txt"; then
+  report_pass 1 ".env file and Compose config validation succeeded!"
 else
-  report_fail 1 "Pastikan lab/stack/.env (WEB_PORT=8095) dan jawaban/01-config.txt valid."
+  report_fail 1 "Ensure lab/stack/.env (WEB_PORT=8095) and answers/01-config.txt are valid."
 fi
 
-# Misi 2
+# Mission 2
 CY="$LAB_DIR/stack/compose.yaml"
 if [[ -f "$CY" ]] && grep -q "nginx:alpine" "$CY" && grep -q "redis:alpine" "$CY" && grep -q "stack-net" "$CY"; then
-  report_pass 2 "Definisi service web, cache, dan network stack-net ada di compose.yaml!"
+  report_pass 2 "web, cache, and stack-net defined in compose.yaml!"
 else
-  report_fail 2 "Cek compose.yaml untuk service nginx:alpine, redis:alpine, dan network stack-net."
+  report_fail 2 "Check compose.yaml for nginx:alpine, redis:alpine, and stack-net."
 fi
 
-# Misi 3
+# Mission 3
 if [[ -f "$CY" ]] && grep -q "cache-data" "$CY" && grep -q "healthcheck" "$CY" && grep -q "service_healthy" "$CY"; then
-  report_pass 3 "Named volume cache-data, healthcheck, dan depends_on terkonfigurasi!"
+  report_pass 3 "Named volume cache-data, healthcheck, and depends_on configured!"
 else
-  report_fail 3 "Pastikan compose.yaml memiliki cache-data, healthcheck, dan depends_on condition: service_healthy."
+  report_fail 3 "Ensure compose.yaml includes cache-data, healthcheck, and depends_on condition: service_healthy."
 fi
 
-# Misi 4
-if [[ -f "$JAWABAN_DIR/04-compose-ps.txt" ]] && grep -q "web" "$JAWABAN_DIR/04-compose-ps.txt" && grep -q "cache" "$JAWABAN_DIR/04-compose-ps.txt"; then
-  report_pass 4 "Stack berjalan dan status tercatat di 04-compose-ps.txt!"
+# Mission 4
+if [[ -f "$ANSWERS_DIR/04-compose-ps.txt" ]] && grep -q "web" "$ANSWERS_DIR/04-compose-ps.txt" && grep -q "cache" "$ANSWERS_DIR/04-compose-ps.txt"; then
+  report_pass 4 "Stack is up and status recorded in 04-compose-ps.txt!"
 else
-  report_fail 4 "jawaban/04-compose-ps.txt belum memuat output docker compose ps."
+  report_fail 4 "answers/04-compose-ps.txt missing Compose service status."
 fi
 
-# Misi 5
-if [[ -f "$JAWABAN_DIR/05-redis.txt" && -f "$JAWABAN_DIR/05-web.txt" ]] && grep -q "PONG" "$JAWABAN_DIR/05-redis.txt" && grep -qi "Welcome to nginx" "$JAWABAN_DIR/05-web.txt"; then
-  report_pass 5 "Koneksi ke Redis (PONG) dan Nginx (8095) berhasil diuji!"
+# Mission 5
+if [[ -f "$ANSWERS_DIR/05-redis.txt" && -f "$ANSWERS_DIR/05-web.txt" ]] && grep -q "PONG" "$ANSWERS_DIR/05-redis.txt" && grep -qi "Welcome to nginx" "$ANSWERS_DIR/05-web.txt"; then
+  report_pass 5 "Redis (PONG) and Nginx (8095) verified!"
 else
-  report_fail 5 "Cek jawaban/05-redis.txt (PONG) dan jawaban/05-web.txt (Welcome to nginx)."
+  report_fail 5 "Check answers/05-redis.txt (PONG) and answers/05-web.txt (Welcome to nginx)."
 fi
 
-# Misi 6
-if [[ -f "$JAWABAN_DIR/06-logs.txt" ]] && grep -qi "Ready to accept connections" "$JAWABAN_DIR/06-logs.txt" && grep -qi "nginx" "$JAWABAN_DIR/06-logs.txt"; then
-  report_pass 6 "Log service cache dan web berhasil dikumpulkan!"
+# Mission 6
+if [[ -f "$ANSWERS_DIR/06-logs.txt" ]] && grep -qi "Ready to accept connections" "$ANSWERS_DIR/06-logs.txt" && grep -qi "nginx" "$ANSWERS_DIR/06-logs.txt"; then
+  report_pass 6 "Logs from both cache and web collected!"
 else
-  report_fail 6 "jawaban/06-logs.txt harus memuat log dari service cache dan web."
+  report_fail 6 "answers/06-logs.txt must contain logs from both cache and web."
 fi
 
-# Misi 7
-if [[ -f "$JAWABAN_DIR/07-redis-data.txt" ]] && grep -q "BERHASIL" "$JAWABAN_DIR/07-redis-data.txt"; then
-  report_pass 7 "Key status_misi=BERHASIL berhasil ditulis & dibaca dari Redis!"
+# Mission 7
+if [[ -f "$ANSWERS_DIR/07-redis-data.txt" ]] && grep -q "BERHASIL" "$ANSWERS_DIR/07-redis-data.txt"; then
+  report_pass 7 "status_misi=BERHASIL written and read from Redis!"
 else
-  report_fail 7 "jawaban/07-redis-data.txt belum berisi BERHASIL."
+  report_fail 7 "answers/07-redis-data.txt missing BERHASIL."
 fi
 
-# Misi 8
-if [[ -f "$JAWABAN_DIR/08-after-restart.txt" ]] && grep -q "BERHASIL" "$JAWABAN_DIR/08-after-restart.txt"; then
-  report_pass 8 "Data Redis tetap persisten setelah restart!"
+# Mission 8
+if [[ -f "$ANSWERS_DIR/08-after-restart.txt" ]] && grep -q "BERHASIL" "$ANSWERS_DIR/08-after-restart.txt"; then
+  report_pass 8 "Redis data persisted across restart!"
 else
-  report_fail 8 "jawaban/08-after-restart.txt belum berisi BERHASIL setelah restart."
+  report_fail 8 "answers/08-after-restart.txt missing BERHASIL after restart."
 fi
 
-# Misi 9
-if [[ -f "$JAWABAN_DIR/09-scale.txt" ]] && [[ "$(grep -c "worker" "$JAWABAN_DIR/09-scale.txt")" -ge 3 ]]; then
-  report_pass 9 "Scaling worker=3 tercatat di 09-scale.txt!"
+# Mission 9
+if [[ -f "$ANSWERS_DIR/09-scale.txt" ]] && [[ "$(grep -c "worker" "$ANSWERS_DIR/09-scale.txt")" -ge 3 ]]; then
+  report_pass 9 "worker scaled to 3 replicas in 09-scale.txt!"
 else
-  report_fail 9 "jawaban/09-scale.txt harus menunjukkan minimal 3 instance worker."
+  report_fail 9 "answers/09-scale.txt must show at least 3 worker instances."
 fi
 
-# Misi 10
+# Mission 10
 WS_LEFT="$(cd "$LAB_DIR/worker-stack" && docker compose ps -q 2>/dev/null | wc -l)"
 if [[ "$WS_LEFT" -eq 0 ]]; then
-  report_pass 10 "worker-stack berhasil di-teardown bersih!"
+  report_pass 10 "worker-stack cleanly torn down!"
 else
-  report_fail 10 "worker-stack masih memiliki container aktif. Jalankan 'docker compose down -v' di lab/worker-stack."
+  report_fail 10 "worker-stack still has active containers. Tear it down with volumes."
 fi
 
 echo "----------------------------------------------------------"
-echo "Skor Misi: $PASS_COUNT / $TOTAL PASS"
-[[ "$PASS_COUNT" -eq "$TOTAL" ]] && echo "🚀 Modul 06 LULUS 100%!" && exit 0
+echo "Mission Score: $PASS_COUNT / $TOTAL PASS"
+[[ "$PASS_COUNT" -eq "$TOTAL" ]] && echo "🚀 Module 06 PASSED 100%!" && exit 0
 exit 1

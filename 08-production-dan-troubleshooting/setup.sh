@@ -3,16 +3,16 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB_DIR="$SCRIPT_DIR/lab"
-JAWABAN_DIR="$SCRIPT_DIR/jawaban"
+ANSWERS_DIR="$SCRIPT_DIR/answers"
 
 if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
-  echo "[ERROR] Docker tidak tersedia atau daemon tidak berjalan."
+  echo "[ERROR] Docker is not available or the daemon is not running."
   exit 1
 fi
 
-echo "[INFO] Menyiapkan lab Modul 08..."
-rm -rf "$LAB_DIR" "$JAWABAN_DIR"
-mkdir -p "$JAWABAN_DIR" "$LAB_DIR/app-besar/node_modules/pkg" "$LAB_DIR/app-besar/.git" "$LAB_DIR/app-besar/secrets" \
+echo "[INFO] Provisioning Module 08 lab..."
+rm -rf "$LAB_DIR" "$ANSWERS_DIR" "$SCRIPT_DIR/jawaban"
+mkdir -p "$ANSWERS_DIR" "$LAB_DIR/app-besar/node_modules/pkg" "$LAB_DIR/app-besar/.git" "$LAB_DIR/app-besar/secrets" \
          "$LAB_DIR/multi-stage" "$LAB_DIR/health-app" "$LAB_DIR/broken-perm"
 
 echo "console.log('app');" > "$LAB_DIR/app-besar/app.js"
@@ -28,9 +28,9 @@ CMD ["ls", "-la", "/app"]
 EOF
 
 cat <<'EOF' > "$LAB_DIR/multi-stage/README.txt"
-Di stage builder (alpine:latest), buat direktori /build dan buat script /build/app.bin:
+In the builder stage (alpine:latest), create /build and write /build/app.bin:
   printf '#!/bin/sh\necho "MULTI_STAGE_OK"\n' > /build/app.bin && chmod +x /build/app.bin
-Di stage kedua (alpine:latest), cukup COPY --from=builder /build/app.bin /usr/local/bin/app.bin
+In the final stage (alpine:latest), copy only /build/app.bin from builder to /usr/local/bin/app.bin.
 EOF
 
 cat <<'EOF' > "$LAB_DIR/broken-perm/start.sh"
@@ -53,11 +53,11 @@ docker pull alpine:latest >/dev/null
 docker pull nginx:alpine >/dev/null
 
 docker run --name broken-exit alpine:latest sh -c "exit 42" >/dev/null 2>&1 || true
-docker run --name broken-cmd alpine:latest sh -c "echo 'ERROR: command salah_perintah tidak ditemukan'; exit 127" >/dev/null 2>&1 || true
-docker run --name broken-env alpine:latest sh -c 'if [ -z "${DB_HOST:-}" ]; then echo "FATAL: env DB_HOST wajib diisi!"; exit 1; fi' >/dev/null 2>&1 || true
+docker run --name broken-cmd alpine:latest sh -c "echo 'ERROR: command salah_perintah not found'; exit 127" >/dev/null 2>&1 || true
+docker run --name broken-env alpine:latest sh -c 'if [ -z "${DB_HOST:-}" ]; then echo "FATAL: env DB_HOST is required!"; exit 1; fi' >/dev/null 2>&1 || true
 docker run -d --name port-blocker -p 8099:80 nginx:alpine >/dev/null
 
 echo "=========================================================="
-echo "  Setup Modul 08 selesai! Baca SOAL.md lalu cek dengan:"
+echo "  Module 08 Setup complete! Read SOAL.md and check with:"
 echo "    bash check.sh"
 echo "=========================================================="

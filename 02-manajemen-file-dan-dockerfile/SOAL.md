@@ -1,62 +1,62 @@
-# Modul 02 — Manajemen File, Wildcards & Dockerfile Dasar
+# Module 02 — File Management, Wildcards & Basic Dockerfiles
 
-**Materi Linux:** `mkdir -p`, `touch`, `cp`, `cp -r`, `mv` (pindah & rename), `rm`, `rm -r`, *wildcards* (`*`, `?`)  
-**Materi Docker:** `docker images`, `docker pull`, `Dockerfile` (`FROM`, `WORKDIR`, `COPY`, `RUN`, `ENV`, `CMD`), `docker build`, `docker tag`, `docker rmi`
+**Linux Topics:** `mkdir -p`, `touch`, `cp`, `cp -r`, `mv` (move & rename), `rm`, `rm -r`, wildcards (`*`, `?`)  
+**Docker Topics:** `images`, `pull`, `Dockerfile` (`FROM`, `WORKDIR`, `COPY`, `RUN`, `ENV`, `CMD`), `build`, `tag`, `rmi`
 
 ---
 
-## Persiapan
+## Setup
 ```bash
 bash setup.sh
 ```
-Cek progres kapan saja dengan:
+Check your score anytime with:
 ```bash
 bash check.sh
 ```
 
 ---
 
-## 10 Misi Saling Berkaitan
+## 10 Interconnected Missions
 
-### Misi 1 — Bangun Struktur Proyek & File Awal (`mkdir -p`, `touch`)
-1. **Aksi 1a:** Buat struktur folder `lab/proyek-web/src/assets`, `lab/proyek-web/config`, `lab/proyek-web/logs`, dan `lab/proyek-web/arsip` sekaligus.
-2. **Aksi 1b:** Buat 2 file kosong di `lab/proyek-web/config/`: `app.env` dan `db.env`.
+### Mission 1 — Build Project Structure & Initial Files
+1. **Task 1a:** Create `lab/proyek-web/src/assets`, `lab/proyek-web/config`, `lab/proyek-web/logs`, and `lab/proyek-web/arsip` in one step.
+2. **Task 1b:** Create 2 empty files inside `lab/proyek-web/config/`: `app.env` and `db.env`.
 
-### Misi 2 — Duplikasi Template (`cp`, `cp -r`)
-1. **Aksi 2a:** Salin file `lab/template/index.html` ke `lab/proyek-web/src/index.html`.
-2. **Aksi 2b:** Salin seluruh folder `lab/template/aset-bawaan/` ke `lab/proyek-web/src/assets/aset-bawaan/`.
-   *(Pastikan file asli di `lab/template/` tetap utuh!)*
+### Mission 2 — Duplicate Templates
+1. **Task 2a:** Copy `lab/template/index.html` to `lab/proyek-web/src/index.html`.
+2. **Task 2b:** Copy the entire `lab/template/aset-bawaan/` directory into `lab/proyek-web/src/assets/aset-bawaan/`.
+   *(Ensure the original files in `lab/template/` remain intact!)*
 
-### Misi 3 — Pindah & Ganti Nama Sekaligus (`mv` × 2)
-1. **Aksi 3a:** Pindahkan `lab/inbox/draft-readme.txt` ke `lab/proyek-web/README.md` (pindah sekaligus ubah nama).
-2. **Aksi 3b:** Ganti nama `lab/proyek-web/config/app.env` menjadi `lab/proyek-web/config/prod.env`.
+### Mission 3 — Move & Rename
+1. **Task 3a:** Move `lab/inbox/draft-readme.txt` to `lab/proyek-web/README.md` (move and rename at once).
+2. **Task 3b:** Rename `lab/proyek-web/config/app.env` to `lab/proyek-web/config/prod.env`.
 
-### Misi 4 — Pemindahan Massal dengan Wildcards (`*` dan `?`)
-1. **Aksi 4a:** Pindahkan semua file berakhiran `.log` dari `lab/inbox/` ke `lab/proyek-web/logs/`.
-2. **Aksi 4b:** Pindahkan **hanya** file gambar dengan 1 digit angka (`img_1.png`, `img_2.png`, `img_3.png`) dari `lab/inbox/` ke `lab/proyek-web/src/assets/`. *(Biarkan `img_10.png` tetap di `lab/inbox/`!)*
+### Mission 4 — Bulk Operations with Wildcards
+1. **Task 4a:** Move all `.log` files from `lab/inbox/` into `lab/proyek-web/logs/`.
+2. **Task 4b:** Move **only** the single-digit image files (`img_1.png`, `img_2.png`, `img_3.png`) from `lab/inbox/` into `lab/proyek-web/src/assets/`. *(Leave `img_10.png` in `lab/inbox/`!)*
 
-### Misi 5 — Pembersihan File & Direktori (`rm`, `rm -r`)
-1. **Aksi 5a:** Hapus semua file `temp_*.tmp` di dalam `lab/inbox/`.
-2. **Aksi 5b:** Hapus seluruh folder `lab/folder-rusak/` beserta isinya.
+### Mission 5 — Safe Cleanup
+1. **Task 5a:** Delete all `temp_*.tmp` files inside `lab/inbox/`.
+2. **Task 5b:** Delete the entire `lab/folder-rusak/` directory and all of its contents.
 
-### Misi 6 — Mengelola Image Docker
-1. **Aksi 6a:** Tarik (*pull*) image `busybox:latest` ke lokal.
-2. **Aksi 6b:** Simpan daftar seluruh image lokal ke `jawaban/06-images.txt`.
+### Mission 6 — Managing Local Docker Images
+1. **Task 6a:** Pull the `busybox:latest` image to your local machine.
+2. **Task 6b:** Save the list of all local images to `answers/06-images.txt`.
 
-### Misi 7 — Menulis `Dockerfile` Web Pertama
-Di `lab/proyek-web/Dockerfile`, tulis `Dockerfile` dengan ketentuan:
-1. **Aksi 7a:** Menggunakan base image `nginx:alpine` dan menetapkan environment variable `APP_ENV=staging`.
-2. **Aksi 7b:** Menyalin seluruh isi `src/` (dari `lab/proyek-web/src/`) ke `/usr/share/nginx/html/`.
+### Mission 7 — Writing Your First Web `Dockerfile`
+In `lab/proyek-web/Dockerfile`, write a `Dockerfile` that:
+1. **Task 7a:** Uses `nginx:alpine` as the base image and sets the environment variable `APP_ENV=staging`.
+2. **Task 7b:** Copies the contents of `src/` (from `lab/proyek-web/src/`) into `/usr/share/nginx/html/`.
 
-### Misi 8 — Build & Jalankan Custom Image
-1. **Aksi 8a:** Build `lab/proyek-web/Dockerfile` menjadi image **`spacedock-app:v1`**.
-2. **Aksi 8b:** Jalankan image `spacedock-app:v1` di *background* sebagai container **`app-v1`** pada port **`8091:80`**.
+### Mission 8 — Build & Run Custom Image
+1. **Task 8a:** Build `lab/proyek-web/Dockerfile` and tag it as **`spacedock-app:v1`**.
+2. **Task 8b:** Run `spacedock-app:v1` in the background as container **`app-v1`** on port **`8091:80`**.
 
-### Misi 9 — Dockerfile dengan `WORKDIR`, `RUN`, dan `CMD`
-Di folder `lab/cli-tool/` sudah ada script `info.sh`.
-1. **Aksi 9a:** Buat `lab/cli-tool/Dockerfile` berbasis `alpine:latest` dengan direktori kerja `/app`, menginstall paket `curl` (pakai `apk`), menyalin `info.sh` ke `/app/info.sh`, membuatnya *executable*, dan menjalankannya sebagai perintah utama container (`CMD`).
-2. **Aksi 9b:** Build sebagai **`spacedock-cli:1.0`**, lalu jalankan sekali jalan (otomatis terhapus) dan simpan output-nya ke `jawaban/09-cli.txt`.
+### Mission 9 — Dockerfile with `WORKDIR`, `RUN`, and `CMD`
+Inside `lab/cli-tool/`, `info.sh` is already provided.
+1. **Task 9a:** Create `lab/cli-tool/Dockerfile` based on `alpine:latest` that sets `/app` as the working directory, installs `curl` using Alpine's package manager, copies `info.sh` to `/app/info.sh`, makes it executable, and sets it as the container's default command.
+2. **Task 9b:** Build it as **`spacedock-cli:1.0`**, run it once (ephemeral), and save the output to `answers/09-cli.txt`.
 
-### Misi 10 — Tagging & Hapus Image
-1. **Aksi 10a:** Beri tag baru `spacedock-app:latest` dari image `spacedock-app:v1`.
-2. **Aksi 10b:** Hapus image `busybox:latest` dari sistem lokal.
+### Mission 10 — Image Tagging & Removal
+1. **Task 10a:** Create a new tag `spacedock-app:latest` pointing to `spacedock-app:v1`.
+2. **Task 10b:** Remove the `busybox:latest` image from your local system.

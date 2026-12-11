@@ -1,61 +1,61 @@
-# Modul 07 — Log Forensics (`awk`, `sed`) & Bash Automation Docker
+# Module 07 — Log Forensics (`awk`, `sed`) & Bash Automation
 
-**Materi Linux:** `awk`, `sed`, Bash scripting (`$1`, `if`, `for`, fungsi, `chmod +x`)  
-**Materi Docker:** Otomatisasi health check, auto-backup volume, auto-cleanup container mati, format output `docker images`
+**Linux Topics:** `awk`, `sed`, Bash scripting (`$1`, `if`, `for`, `chmod +x`)  
+**Docker Topics:** Automated container health checks, volume backups, dead-container cleanup, formatted image listings
 
 ---
 
-## Persiapan
+## Setup
 ```bash
 bash setup.sh
 ```
-Cek progres kapan saja dengan:
+Check your score anytime with:
 ```bash
 bash check.sh
 ```
 
 ---
 
-## 10 Misi Saling Berkaitan
+## 10 Interconnected Missions
 
-### Misi 1 — Analisis Log (Kolom & Agregasi)
-Format `lab/logs/access.log`: `IP METHOD PATH STATUS BYTES`.
-1. **Aksi 1a:** Cetak hanya **IP dan PATH** dari baris yang berstatus **`500`**, simpan ke `jawaban/01-error500.txt`.
-2. **Aksi 1b:** Jumlahkan seluruh kolom **`BYTES`** di `access.log`, simpan totalnya ke `jawaban/01-total-bytes.txt`.
+### Mission 1 — Log Analysis (Columns & Aggregation)
+Format of `lab/logs/access.log`: `IP METHOD PATH STATUS BYTES`.
+1. **Task 1a:** Extract only **IP and PATH** from lines with status **`500`**, and save to `answers/01-error500.txt`.
+2. **Task 1b:** Sum the entire **`BYTES`** column in `access.log`, and save the total to `answers/01-total-bytes.txt`.
 
-### Misi 2 — Top IP
-1. **Aksi 2a:** Ambil seluruh kolom IP dari `lab/logs/access.log`, hitung frekuensi tiap IP dan urutkan dari yang terbanyak, simpan ke `jawaban/02-top-ip.txt`.
-2. **Aksi 2b:** Ambil IP peringkat #1 saja dan simpan ke `jawaban/02-juara-ip.txt`.
+### Mission 2 — Top IP Addresses
+1. **Task 2a:** Extract all IP addresses from `lab/logs/access.log`, count occurrences per IP sorted from highest to lowest, and save to `answers/02-top-ip.txt`.
+2. **Task 2b:** Extract only the #1 top IP line and save to `answers/02-juara-ip.txt`.
 
-### Misi 3 — Edit Konfigurasi Massal
-1. **Aksi 3a:** Ubah semua kata `staging` menjadi `production` secara langsung (*in-place*) di file `lab/configs/app.conf`.
-2. **Aksi 3b:** Hapus semua baris komentar yang diawali `#` dari `lab/configs/app.conf` dan simpan hasilnya ke `jawaban/03-clean.conf`.
+### Mission 3 — Bulk Config Editing
+1. **Task 3a:** Replace all occurrences of `staging` with `production` *in-place* in `lab/configs/app.conf`.
+2. **Task 3b:** Remove all comment lines starting with `#` from `lab/configs/app.conf` and save the clean config to `answers/03-clean.conf`.
 
-### Misi 4 — Filter Log Container
-Container **`sim-proxy`** mencetak log dengan format `[ACCESS] IP STATUS PATH`.
-1. **Aksi 4a:** Saring log `sim-proxy` yang berstatus `404`, lalu bersihkan teks `[ACCESS] ` dari tiap barisnya, simpan ke `jawaban/04-404.txt`.
+### Mission 4 — Container Log Filtering
+Container **`sim-proxy`** outputs logs in the format `[ACCESS] IP STATUS PATH`.
+1. **Task 4a:** Filter **`sim-proxy`** logs for status `404`, strip the `[ACCESS] ` prefix from each line, and save to `answers/04-404.txt`.
 
-### Misi 5 — Script Bash Pengecek Status Container
-1. **Aksi 5a:** Buat script `lab/scripts/cek-container.sh` (pastikan *executable*) yang menerima 1 argumen nama container (`$1`). Jika container berstatus *running*, cetak `UP: <nama>`, selain itu cetak `DOWN: <nama>`.
-2. **Aksi 5b:** Jalankan script tersebut untuk mengecek `sim-proxy` dan simpan output-nya ke `jawaban/05-cek.txt`.
+### Mission 5 — Bash Container Health Check Script
+1. **Task 5a:** Write an executable script `lab/scripts/cek-container.sh` that accepts 1 argument (container name `$1`). If the container is *running*, print `UP: <name>`; otherwise print `DOWN: <name>`.
+2. **Task 5b:** Run the script against `sim-proxy` and save the output to `answers/05-cek.txt`.
 
-### Misi 6 — Script Bash Loop Banyak Container
-1. **Aksi 6a:** Buat script `lab/scripts/cek-semua.sh` (pastikan *executable*) yang melakukan perulangan (*loop*) untuk mengecek `sim-proxy`, `sim-worker`, dan `tidak-ada`.
-2. **Aksi 6b:** Jalankan script tersebut dan simpan hasilnya ke `jawaban/06-semua.txt`.
+### Mission 6 — Bash Loop Across Multiple Containers
+1. **Task 6a:** Write an executable script `lab/scripts/cek-semua.sh` that loops over `sim-proxy`, `sim-worker`, and `tidak-ada`, checking each container's status.
+2. **Task 6b:** Run the script and save the output to `answers/06-semua.txt`.
 
-### Misi 7 — Script Auto-Backup Volume Docker
-`setup.sh` sudah mengisi volume **`vol-penting`** dengan file `/data/rahasia.db`.
-1. **Aksi 7a:** Buat script `lab/scripts/backup-vol.sh` (*executable*) yang menerima `$1` (nama volume) dan `$2` (path folder tujuan), lalu membackup isi volume tersebut ke dalam file `$2/$1.tar.gz` menggunakan container sementara.
-2. **Aksi 7b:** Jalankan script tersebut untuk membackup `vol-penting` ke folder `jawaban/` sehingga tercipta `jawaban/vol-penting.tar.gz`.
+### Mission 7 — Automated Docker Volume Backup Script
+`setup.sh` populated volume **`vol-penting`** with `/data/rahasia.db`.
+1. **Task 7a:** Write an executable script `lab/scripts/backup-vol.sh` accepting `$1` (volume name) and `$2` (destination directory) that uses an ephemeral container to archive the volume into `$2/$1.tar.gz`.
+2. **Task 7b:** Run the script to back up `vol-penting` into `answers/` so `answers/vol-penting.tar.gz` is created.
 
-### Misi 8 — Script Auto-Cleanup Container Exited
-1. **Aksi 8a:** Buat script `lab/scripts/bersihkan-exited.sh` (*executable*) yang mencari seluruh container berstatus *exited* dan menghapusnya otomatis (aman jika tidak ada container exited).
-2. **Aksi 8b:** Jalankan script tersebut agar container `sim-dead-1` dan `sim-dead-2` otomatis terhapus!
+### Mission 8 — Automated Exited Container Cleanup Script
+1. **Task 8a:** Write an executable script `lab/scripts/bersihkan-exited.sh` that finds all *exited* containers and removes them automatically (safely handling the case when none exist).
+2. **Task 8b:** Run the script so `sim-dead-1` and `sim-dead-2` are automatically removed!
 
-### Misi 9 — Format Output Image & Hitung Baris
-1. **Aksi 9a:** Simpan daftar image dengan format kustom `<Repository>:<Tag> <Size>` ke `jawaban/09-image-list.txt`.
-2. **Aksi 9b:** Hitung jumlah baris di `jawaban/09-image-list.txt` dan simpan ke `jawaban/09-image-count.txt`.
+### Mission 9 — Custom Image Listing & Line Count
+1. **Task 9a:** Save the local image list formatted as `<Repository>:<Tag> <Size>` to `answers/09-image-list.txt`.
+2. **Task 9b:** Count the number of lines in `answers/09-image-list.txt` and save to `answers/09-image-count.txt`.
 
-### Misi 10 — Script Laporan Akhir Otomatis
-1. **Aksi 10a:** Buat script `lab/scripts/laporan.sh` (*executable*) yang mencetak tanggal saat ini, jumlah container yang sedang aktif, dan isi `jawaban/02-juara-ip.txt`.
-2. **Aksi 10b:** Jalankan `lab/scripts/laporan.sh` dan simpan hasilnya ke `jawaban/10-laporan.txt`.
+### Mission 10 — Automated Summary Report Script
+1. **Task 10a:** Write an executable script `lab/scripts/laporan.sh` that prints the current date, the count of currently active containers, and the contents of `answers/02-juara-ip.txt`.
+2. **Task 10b:** Run `lab/scripts/laporan.sh` and save the output to `answers/10-laporan.txt`.

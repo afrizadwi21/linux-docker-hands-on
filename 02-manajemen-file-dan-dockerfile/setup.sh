@@ -3,23 +3,23 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB_DIR="$SCRIPT_DIR/lab"
-JAWABAN_DIR="$SCRIPT_DIR/jawaban"
+ANSWERS_DIR="$SCRIPT_DIR/answers"
 
 if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
-  echo "[ERROR] Docker tidak tersedia atau daemon tidak berjalan."
+  echo "[ERROR] Docker is not available or the daemon is not running."
   exit 1
 fi
 
-echo "[INFO] Menyiapkan lab Modul 02..."
-rm -rf "$LAB_DIR" "$JAWABAN_DIR"
-mkdir -p "$JAWABAN_DIR"
+echo "[INFO] Provisioning Module 02 lab..."
+rm -rf "$LAB_DIR" "$ANSWERS_DIR" "$SCRIPT_DIR/jawaban"
+mkdir -p "$ANSWERS_DIR"
 mkdir -p "$LAB_DIR/template/aset-bawaan" "$LAB_DIR/inbox" "$LAB_DIR/folder-rusak/sub" "$LAB_DIR/cli-tool"
 
 echo "<h1>SpaceDock Web v1</h1>" > "$LAB_DIR/template/index.html"
 echo "logo-placeholder" > "$LAB_DIR/template/aset-bawaan/logo.txt"
 echo "style-placeholder" > "$LAB_DIR/template/aset-bawaan/style.css"
 
-echo "Ini adalah README proyek SpaceDock." > "$LAB_DIR/inbox/draft-readme.txt"
+echo "This is the SpaceDock project README." > "$LAB_DIR/inbox/draft-readme.txt"
 echo "log 1" > "$LAB_DIR/inbox/app.log"
 echo "log 2" > "$LAB_DIR/inbox/error.log"
 touch "$LAB_DIR/inbox/img_1.png" "$LAB_DIR/inbox/img_2.png" "$LAB_DIR/inbox/img_3.png" "$LAB_DIR/inbox/img_10.png"
@@ -38,6 +38,6 @@ docker pull alpine:latest >/dev/null
 docker pull nginx:alpine >/dev/null
 
 echo "=========================================================="
-echo "  Setup Modul 02 selesai! Baca SOAL.md lalu cek dengan:"
+echo "  Module 02 Setup complete! Read SOAL.md and check with:"
 echo "    bash check.sh"
 echo "=========================================================="

@@ -1,66 +1,66 @@
-# Modul 06 — Multi-Container Stack dengan Docker Compose
+# Module 06 — Multi-Container Stacks with Docker Compose
 
-**Materi Linux:** Manajemen `.env`, pengujian endpoint (`curl`), inspeksi proses & port  
-**Materi Docker:** `compose.yaml`, multi-service (`web` + `cache`), `depends_on`, `healthcheck`, `volumes`, `networks`, `docker compose up -d`, `ps`, `logs`, `exec`, `--scale`, `down -v`
+**Linux Topics:** `.env` management, HTTP endpoint testing, service lifecycle  
+**Docker Topics:** `compose.yaml`, multi-service (`web` + `cache`), `depends_on`, `healthcheck`, `volumes`, `networks`, `compose up -d`, `ps`, `logs`, `exec`, `--scale`, `down -v`
 
 ---
 
-## Persiapan
+## Setup
 ```bash
 bash setup.sh
 ```
-Cek progres kapan saja dengan:
+Check your score anytime with:
 ```bash
 bash check.sh
 ```
 
 ---
 
-## 10 Misi Saling Berkaitan
+## 10 Interconnected Missions
 
-### Misi 1 — Menyiapkan `.env` & Validasi Konfigurasi
-1. **Aksi 1a:** Buat file `lab/stack/.env` berisi:
+### Mission 1 — `.env` Setup & Config Validation
+1. **Task 1a:** Create `lab/stack/.env` containing:
    ```env
    WEB_PORT=8095
    APP_GREETING=Halo-Compose
    ```
-2. **Aksi 1b:** Setelah menulis `compose.yaml` di Misi 2–3, jalankan `docker compose config` di `lab/stack/` dan simpan output-nya ke `jawaban/01-config.txt`.
+2. **Task 1b:** After writing `compose.yaml` in Missions 2–3, validate and render the resolved Compose config inside `lab/stack/` and save the output to `answers/01-config.txt`.
 
-### Misi 2 — Mendefinisikan Service `web` dan `cache` di `compose.yaml`
-Di `lab/stack/compose.yaml`, definisikan:
-1. **Aksi 2a:** Service **`web`** (`nginx:alpine`), port `${WEB_PORT}:80`, terhubung ke network `stack-net`.
-2. **Aksi 2b:** Service **`cache`** (`redis:alpine`), terhubung ke network `stack-net`.
+### Mission 2 — Defining `web` and `cache` Services
+In `lab/stack/compose.yaml`, define:
+1. **Task 2a:** Service **`web`** (`nginx:alpine`), exposing `${WEB_PORT}:80`, attached to network `stack-net`.
+2. **Task 2b:** Service **`cache`** (`redis:alpine`), attached to network `stack-net`.
 
-### Misi 3 — Menambahkan Volume & Healthcheck
-Perbarui `lab/stack/compose.yaml`:
-1. **Aksi 3a:** Pasang named volume **`cache-data`** ke `/data` di service `cache` (deklarasikan `volumes: cache-data:` di level root).
-2. **Aksi 3b:** Tambahkan `healthcheck` pada `cache` (`test: ["CMD", "redis-cli", "ping"]`, `interval: 5s`, `retries: 5`) dan `depends_on` pada `web` agar menunggu `cache` berstatus `service_healthy`.
+### Mission 3 — Adding Volume & Healthcheck
+Update `lab/stack/compose.yaml`:
+1. **Task 3a:** Mount a named volume **`cache-data`** to `/data` on the `cache` service (declare `cache-data` under top-level `volumes:`).
+2. **Task 3b:** Add a `healthcheck` on `cache` (`test: ["CMD", "redis-cli", "ping"]`, `interval: 5s`, `retries: 5`) and configure `depends_on` on `web` so it waits until `cache` is `service_healthy`.
 
-### Misi 4 — Menjalankan Stack
-1. **Aksi 4a:** Masuk ke `lab/stack/` lalu jalankan seluruh stack di *background*.
-2. **Aksi 4b:** Simpan daftar status service yang berjalan di stack tersebut ke `jawaban/04-compose-ps.txt`.
+### Mission 4 — Launching the Stack
+1. **Task 4a:** From `lab/stack/`, start the entire stack in the background.
+2. **Task 4b:** Save the running service status list to `answers/04-compose-ps.txt`.
 
-### Misi 5 — Menguji Kedua Service
-1. **Aksi 5a:** Jalankan perintah `redis-cli ping` di dalam service `cache` dari `lab/stack/` dan simpan output-nya ke `jawaban/05-redis.txt`.
-2. **Aksi 5b:** Uji web service dari host pada port `8095` dan simpan respons HTML-nya ke `jawaban/05-web.txt`.
+### Mission 5 — Testing Both Services
+1. **Task 5a:** Execute `redis-cli ping` inside the `cache` service from `lab/stack/` and save the output (`PONG`) to `answers/05-redis.txt`.
+2. **Task 5b:** Test the `web` service from the host on port `8095` and save the HTML response to `answers/05-web.txt`.
 
-### Misi 6 — Membaca Log Multi-Service
-1. **Aksi 6a:** Simpan log service `cache` ke `jawaban/06-logs.txt`.
-2. **Aksi 6b:** Tambahkan log service `web` ke bagian bawah `jawaban/06-logs.txt`.
+### Mission 6 — Collecting Multi-Service Logs
+1. **Task 6a:** Save the logs of the `cache` service to `answers/06-logs.txt`.
+2. **Task 6b:** Append the logs of the `web` service to the bottom of `answers/06-logs.txt`.
 
-### Misi 7 — Menulis & Membaca Data di Redis
-1. **Aksi 7a:** Simpan key `status_misi` dengan nilai `BERHASIL` ke dalam service `cache`.
-2. **Aksi 7b:** Baca kembali nilai key `status_misi` tersebut dan simpan ke `jawaban/07-redis-data.txt`.
+### Mission 7 — Writing & Reading Data in Redis
+1. **Task 7a:** Store key `status_misi` with value `BERHASIL` in the `cache` service.
+2. **Task 7b:** Read back the value of `status_misi` and save it to `answers/07-redis-data.txt`.
 
-### Misi 8 — Menguji Persistensi Data Setelah Restart
-1. **Aksi 8a:** Restart service `cache` pada stack.
-2. **Aksi 8b:** Baca kembali key `status_misi` dari Redis dan simpan ke `jawaban/08-after-restart.txt` untuk membuktikan data tidak hilang!
+### Mission 8 — Verifying Persistence Across Restarts
+1. **Task 8a:** Restart the `cache` service in the stack.
+2. **Task 8b:** Read `status_misi` from Redis again and save it to `answers/08-after-restart.txt` to prove the data survived!
 
-### Misi 9 — Scaling Service
-Di folder `lab/worker-stack/` sudah ada `compose.yaml` sederhana dengan service `worker`.
-1. **Aksi 9a:** Masuk ke `lab/worker-stack/` dan jalankan service `worker` sebanyak **3 replika/instance** di *background*.
-2. **Aksi 9b:** Simpan daftar status service dari `lab/worker-stack/` ke `jawaban/09-scale.txt`.
+### Mission 9 — Scaling Services
+Inside `lab/worker-stack/`, a simple `compose.yaml` with a `worker` service is provided.
+1. **Task 9a:** Enter `lab/worker-stack/` and start the `worker` service scaled to **3 replicas** in the background.
+2. **Task 9b:** Save the service status list from `lab/worker-stack/` to `answers/09-scale.txt`.
 
-### Misi 10 — Teardown Bersih
-1. **Aksi 10a:** Matikan `lab/worker-stack` beserta seluruh container, network, dan volume-nya.
-2. **Aksi 10b:** *(Opsional setelah cek)* Kamu juga bisa mematikan `lab/stack` setelah selesai praktik.
+### Mission 10 — Clean Teardown
+1. **Task 10a:** Tear down `lab/worker-stack` along with its containers, networks, and volumes.
+2. **Task 10b:** *(Optional after verification)* Tear down `lab/stack` once you finish practicing.
