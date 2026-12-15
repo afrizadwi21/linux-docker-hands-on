@@ -2,7 +2,7 @@
 
 ## Progress Log
 - **2026-12-14:** Started Module 01, resolved Docker credential helper issue on Ubuntu Server, and completed Mission 1 (`1/12 PASS`).
-- **2026-12-15:** Completed Mission 2 — navigated nested hidden directories with `cd` (absolute & relative paths) and `pwd`, and copied warehouse inventory (`2/12 PASS`).
+- **2026-12-15:** Completed Mission 2 (`pwd`, `cd` absolute/relative paths) and Mission 3 (`head`, `tail`, `wc -l`, `wc -w` on `telemetri.log`) — `3/12 PASS`.
 
 ---
 
@@ -14,6 +14,8 @@
 | `>` vs `>>` | Redirect output (overwrite vs append) | Used to merge two files into one |
 | `pwd` | Print current working directory (absolute path) | Recorded location of `kunci-kapal.txt` |
 | `cd` (`../..`) | Navigate directories using relative & absolute paths | Moved from `.kompartemen-rahasia` to `sektor-alpha/gudang/` |
+| `head` / `tail` | Inspect first or last N lines of a file | Extracted first 5 and last 5 lines of `telemetri.log` |
+| `wc -l` / `wc -w` | Count lines and words in a file | Calculated line (50) and word (200) stats of `telemetri.log` |
 
 ---
 
@@ -25,4 +27,4 @@
 ---
 
 ## Reflection / Next Session
-- Continue from **Mission 3** (`head`, `tail`, `wc`) onward until **12/12 PASS**.
+- Continue from **Mission 4** (ephemeral containers with `docker run --rm`) onward until **12/12 PASS**.
