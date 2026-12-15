@@ -1,7 +1,8 @@
 # Module 01 — Learning Notes (Operation SpaceDock)
 
 ## Progress Log
-- **2026-12-14:** Started Module 01, resolved Docker credential helper issue on Ubuntu Server, and completed Mission 1.
+- **2026-12-14:** Started Module 01, resolved Docker credential helper issue on Ubuntu Server, and completed Mission 1 (`1/12 PASS`).
+- **2026-12-15:** Completed Mission 2 — navigated nested hidden directories with `cd` (absolute & relative paths) and `pwd`, and copied warehouse inventory (`2/12 PASS`).
 
 ---
 
@@ -11,7 +12,8 @@
 | `ls -la` | List all files including hidden files (`.` prefix) | Used to discover `.kode-akses` & `.koordinat` |
 | `ls -lhS` | List files sorted by size (largest first), human-readable | Used to inspect `log-arsip/` |
 | `>` vs `>>` | Redirect output (overwrite vs append) | Used to merge two files into one |
-| | | |
+| `pwd` | Print current working directory (absolute path) | Recorded location of `kunci-kapal.txt` |
+| `cd` (`../..`) | Navigate directories using relative & absolute paths | Moved from `.kompartemen-rahasia` to `sektor-alpha/gudang/` |
 
 ---
 
@@ -23,4 +25,4 @@
 ---
 
 ## Reflection / Next Session
-- Continue from **Mission 2** (`cd` relative/absolute paths) onward until **12/12 PASS**.
+- Continue from **Mission 3** (`head`, `tail`, `wc`) onward until **12/12 PASS**.
