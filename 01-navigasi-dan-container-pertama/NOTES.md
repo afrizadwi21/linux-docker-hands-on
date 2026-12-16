@@ -3,6 +3,7 @@
 ## Progress Log
 - **2026-12-14:** Started Module 01, resolved Docker credential helper issue on Ubuntu Server, and completed Mission 1 (`1/12 PASS`).
 - **2026-12-15:** Completed Mission 2 (`pwd`, `cd` absolute/relative paths) and Mission 3 (`head`, `tail`, `wc -l`, `wc -w` on `telemetri.log`) — `3/12 PASS`.
+- **2026-12-16:** Completed Mission 4 — ran ephemeral `alpine:latest` containers (`docker run --rm`) to inspect kernel/arch and `/etc/os-release` (`4/12 PASS`).
 
 ---
 
@@ -16,6 +17,7 @@
 | `cd` (`../..`) | Navigate directories using relative & absolute paths | Moved from `.kompartemen-rahasia` to `sektor-alpha/gudang/` |
 | `head` / `tail` | Inspect first or last N lines of a file | Extracted first 5 and last 5 lines of `telemetri.log` |
 | `wc -l` / `wc -w` | Count lines and words in a file | Calculated line (50) and word (200) stats of `telemetri.log` |
+| `docker run --rm` | Run an ephemeral container and auto-remove on exit | Inspected kernel (`uname -s -m`) and `/etc/os-release` on `alpine:latest` |
 
 ---
 
@@ -27,4 +29,4 @@
 ---
 
 ## Reflection / Next Session
-- Continue from **Mission 4** (ephemeral containers with `docker run --rm`) onward until **12/12 PASS**.
+- Continue from **Mission 5** (running background web containers with `docker run -d --name -p`) onward until **12/12 PASS**.
