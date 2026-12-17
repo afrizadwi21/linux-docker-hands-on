@@ -4,6 +4,7 @@
 - **2026-12-14:** Started Module 01, resolved Docker credential helper issue on Ubuntu Server, and completed Mission 1 (`1/12 PASS`).
 - **2026-12-15:** Completed Mission 2 (`pwd`, `cd` absolute/relative paths) and Mission 3 (`head`, `tail`, `wc -l`, `wc -w` on `telemetri.log`) — `3/12 PASS`.
 - **2026-12-16:** Completed Mission 4 — ran ephemeral `alpine:latest` containers (`docker run --rm`) to inspect kernel/arch and `/etc/os-release` (`4/12 PASS`).
+- **2026-12-17:** Completed Mission 5 — launched two background `nginx:alpine` web containers (`spacedock-web` on port `8088:80`, `spacedock-docs` on port `8089:80`) (`5/12 PASS`).
 
 ---
 
@@ -18,6 +19,7 @@
 | `head` / `tail` | Inspect first or last N lines of a file | Extracted first 5 and last 5 lines of `telemetri.log` |
 | `wc -l` / `wc -w` | Count lines and words in a file | Calculated line (50) and word (200) stats of `telemetri.log` |
 | `docker run --rm` | Run an ephemeral container and auto-remove on exit | Inspected kernel (`uname -s -m`) and `/etc/os-release` on `alpine:latest` |
+| `docker run -d --name -p` | Run detached container with custom container name and port mapping | Launched `spacedock-web` (`8088:80`) & `spacedock-docs` (`8089:80`) |
 
 ---
 
@@ -26,7 +28,11 @@
   - **Root Cause:** Leftover `"credsStore": "desktop"` entry from Docker Desktop in `~/.docker/config.json` on an Ubuntu Server running native Docker Engine.
   - **Fix:** Backed up `~/.docker/config.json` and removed the `"credsStore": "desktop"` line.
 
+- **Issue:** `Unable to find image 'op:latest' locally` during `docker run`.
+  - **Root Cause:** Missing hyphen in `-p` (typed `op` instead of `-p`), causing Docker to parse `op` as the image name instead of a port mapping flag.
+  - **Fix:** Corrected to `-p 8089:80` before the image name `nginx:alpine`.
+
 ---
 
 ## Reflection / Next Session
-- Continue from **Mission 5** (running background web containers with `docker run -d --name -p`) onward until **12/12 PASS**.
+- Continue from **Mission 6** (inspecting files & counting lines inside `kapal-kargo` via `docker exec`) onward until **12/12 PASS**.
