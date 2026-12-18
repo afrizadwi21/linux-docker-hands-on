@@ -5,6 +5,7 @@
 - **2026-12-15:** Completed Mission 2 (`pwd`, `cd` absolute/relative paths) and Mission 3 (`head`, `tail`, `wc -l`, `wc -w` on `telemetri.log`) — `3/12 PASS`.
 - **2026-12-16:** Completed Mission 4 — ran ephemeral `alpine:latest` containers (`docker run --rm`) to inspect kernel/arch and `/etc/os-release` (`4/12 PASS`).
 - **2026-12-17:** Completed Mission 5 — launched two background `nginx:alpine` web containers (`spacedock-web` on port `8088:80`, `spacedock-docs` on port `8089:80`) (`5/12 PASS`).
+- **2026-12-18:** Completed Mission 6 — inspected `/opt/kargo` inside `kapal-kargo` via `docker exec` (`ls -la`, `cat .manifest-rahasia`, `wc -l kru.txt`) (`6/12 PASS`).
 
 ---
 
@@ -20,6 +21,7 @@
 | `wc -l` / `wc -w` | Count lines and words in a file | Calculated line (50) and word (200) stats of `telemetri.log` |
 | `docker run --rm` | Run an ephemeral container and auto-remove on exit | Inspected kernel (`uname -s -m`) and `/etc/os-release` on `alpine:latest` |
 | `docker run -d --name -p` | Run detached container with custom container name and port mapping | Launched `spacedock-web` (`8088:80`) & `spacedock-docs` (`8089:80`) |
+| `docker exec` | Run a command inside an already-running container | Inspected `/opt/kargo/.manifest-rahasia` and counted `/opt/kargo/kru.txt` lines |
 
 ---
 
@@ -35,4 +37,4 @@
 ---
 
 ## Reflection / Next Session
-- Continue from **Mission 6** (inspecting files & counting lines inside `kapal-kargo` via `docker exec`) onward until **12/12 PASS**.
+- Continue from **Mission 7** (writing HTML files inside `spacedock-web` & `spacedock-docs` via `docker exec` + `sh -c`) onward until **12/12 PASS**.
