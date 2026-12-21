@@ -45,10 +45,15 @@ else
 fi
 
 # Mission 2
-EXPECTED_DIR="$LAB_DIR/markas/sektor-beta/ruang-mesin/.kompartemen-rahasia"
+EXPECTED_DIR="$(realpath -m "$LAB_DIR/markas/sektor-beta/ruang-mesin/.kompartemen-rahasia")"
+ACTUAL_DIR=""
+if [[ -f "$ANSWERS_DIR/02-lokasi-kunci.txt" ]]; then
+  RAW_ANS="$(tr -d '[:space:]' < "$ANSWERS_DIR/02-lokasi-kunci.txt")"
+  [[ -n "$RAW_ANS" ]] && ACTUAL_DIR="$(realpath -m "$RAW_ANS" 2>/dev/null || echo "$RAW_ANS")"
+fi
 if [[ ! -f "$ANSWERS_DIR/02-lokasi-kunci.txt" ]]; then
   report_fail 2 "Task 2a: answers/02-lokasi-kunci.txt not found."
-elif [[ "$(tr -d '[:space:]' < "$ANSWERS_DIR/02-lokasi-kunci.txt")" != "$EXPECTED_DIR" ]]; then
+elif [[ "$ACTUAL_DIR" != "$EXPECTED_DIR" ]]; then
   report_fail 2 "Task 2a: Absolute path in answers/02-lokasi-kunci.txt is incorrect."
 elif [[ ! -f "$ANSWERS_DIR/02-gudang.txt" ]] || ! grep -q "BateraiCadangan" "$ANSWERS_DIR/02-gudang.txt"; then
   report_fail 2 "Task 2b: answers/02-gudang.txt does not contain daftar-barang.txt contents."
