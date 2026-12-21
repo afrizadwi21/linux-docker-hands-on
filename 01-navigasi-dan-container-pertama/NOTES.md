@@ -5,7 +5,8 @@
 - **2026-12-15:** Completed Mission 2 (`pwd`, `cd` absolute/relative paths) and Mission 3 (`head`, `tail`, `wc -l`, `wc -w` on `telemetri.log`) — `3/12 PASS`.
 - **2026-12-16:** Completed Mission 4 — ran ephemeral `alpine:latest` containers (`docker run --rm`) to inspect kernel/arch and `/etc/os-release` (`4/12 PASS`).
 - **2026-12-17:** Completed Mission 5 — launched two background `nginx:alpine` web containers (`spacedock-web` on port `8088:80`, `spacedock-docs` on port `8089:80`) (`5/12 PASS`).
-- **2026-12-18:** Completed Mission 6 (`docker exec` inspection on `kapal-kargo`) and Mission 7 (deploying `status.html` & `info.html` inside `spacedock-web` and `spacedock-docs` using `docker exec ... sh -c`) — `7/12 PASS`.
+- **2026-12-18:** Completed Mission 6 (`docker exec` inspection on `kapal-kargo`), Mission 7 (`docker exec ... sh -c` HTML deployment on `spacedock-web` & `spacedock-docs`), and Mission 8 (running `radar-utara` & `radar-selatan` with `-e` environment variables and `sleep 3600`) — `8/12 PASS`.
+- **2026-12-21:** Completed Mission 9 — filtered `SINYAL_DARURAT` lines and counted case-insensitive `warn` logs from `kotak-hitam` using `docker logs` + `grep` (`9/12 PASS`).
 
 ---
 
@@ -23,6 +24,8 @@
 | `docker run -d --name -p` | Run detached container with custom container name and port mapping | Launched `spacedock-web` (`8088:80`) & `spacedock-docs` (`8089:80`) |
 | `docker exec` | Run a command inside an already-running container | Inspected `/opt/kargo/.manifest-rahasia` and counted `/opt/kargo/kru.txt` lines |
 | `docker exec ... sh -c` | Execute shell redirection (`>`) inside a running container | Created `status.html` in `spacedock-web` and `info.html` in `spacedock-docs` |
+| `docker run -d -e ... sleep 3600` | Inject multiple environment variables and keep minimal container alive | Launched `radar-utara` (`ORION-7`) & `radar-selatan` (`VEGA-3`) |
+| `docker logs ... \| grep` | Filter and count container log lines (`-i`, `-c`) | Extracted `SINYAL_DARURAT` and counted `warn` lines from `kotak-hitam` |
 
 ---
 
@@ -38,4 +41,4 @@
 ---
 
 ## Reflection / Next Session
-- Continue from **Mission 8** (passing environment variables `-e` to `radar-utara` & `radar-selatan`) onward until **12/12 PASS**.
+- Continue from **Mission 10** (combining `kapal-kargo` container data + host `catatan-teknis.txt`), **Mission 11**, and **Mission 12** to reach **12/12 PASS**!
