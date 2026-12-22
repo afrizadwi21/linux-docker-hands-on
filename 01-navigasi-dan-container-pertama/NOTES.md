@@ -7,6 +7,7 @@
 - **2026-12-17:** Completed Mission 5 — launched two background `nginx:alpine` web containers (`spacedock-web` on port `8088:80`, `spacedock-docs` on port `8089:80`) (`5/12 PASS`).
 - **2026-12-18:** Completed Mission 6 (`docker exec` inspection on `kapal-kargo`), Mission 7 (`docker exec ... sh -c` HTML deployment on `spacedock-web` & `spacedock-docs`), and Mission 8 (running `radar-utara` & `radar-selatan` with `-e` environment variables and `sleep 3600`) — `8/12 PASS`.
 - **2026-12-21:** Completed Mission 9 (`docker logs` + `grep` filtering/counting on `kotak-hitam`) and Mission 10 (merging filtered crew data from `kapal-kargo` with host `catatan-teknis.txt` into `10-tim-teknis.txt`). Also resolved symlink path discrepancy (`/home/afriza -> /home2/afriza`) in `check.sh` using `realpath -m`.
+- **2026-12-22:** Completed Mission 11 (`docker ps` active container list & `docker inspect -f` Go template to extract `spacedock-web` internal IP) and Mission 12 (stopped/removed `debris-1` & `debris-2` and started `mesin-cadangan`) — **Module 01 COMPLETED (12/12 PASS)**!
 
 ---
 
@@ -27,6 +28,9 @@
 | `docker run -d -e ... sleep 3600` | Inject multiple environment variables and keep minimal container alive | Launched `radar-utara` (`ORION-7`) & `radar-selatan` (`VEGA-3`) |
 | `docker logs ... \| grep` | Filter and count container log lines (`-i`, `-c`) | Extracted `SINYAL_DARURAT` and counted `warn` lines from `kotak-hitam` |
 | `docker exec ... \| grep` + `>>` | Filter container file lines and append with host file | Merged `Teknisi`/`Mesin` crew from `kapal-kargo` with host `catatan-teknis.txt` |
+| `docker ps` | List currently running containers | Saved active container list to `11-ps-aktif.txt` |
+| `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'` | Extract container internal IP via Go template | Retrieved `spacedock-web` internal IP cleanly |
+| `docker stop` / `docker rm` / `docker start` | Manage container lifecycle (stop, remove, start) | Cleaned up `debris-1` & `debris-2`, started `mesin-cadangan` |
 
 ---
 
@@ -42,4 +46,5 @@
 ---
 
 ## Reflection / Next Session
-- Continue with **Mission 11** (`docker ps`, `docker inspect` IP extraction) and **Mission 12** (stopping/removing `debris-1` & `debris-2`, starting `mesin-cadangan`) — and remember to `docker start` `spacedock-docs` & `radar-utara` if they stopped after a host sleep/restart — to reach **12/12 PASS**!
+- **Module 01 (Operation SpaceDock) COMPLETED (12/12 PASS)!**
+- Ready to advance to **Module 02 (`02-manajemen-file-dan-dockerfile`)** — file management, wildcards, and building custom Docker images with `Dockerfile`.
